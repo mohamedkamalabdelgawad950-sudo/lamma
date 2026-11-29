@@ -1,847 +1,1487 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لمّة</title>
-<meta name="description" content="لمّة — تطبيق سوشيال عربي: خواطر، شورت، لايف، هدايا، ودردشة.">
-<meta name="theme-color" content="#140823">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>لمّة</title><meta name="theme-color" content="#140823">
 <style>
-:root {
-  --bg: #140823;
-  --bg-2: #1b0b2c;
-  --card: rgba(255, 255, 255, 0.055);
-  --line: rgba(255, 255, 255, 0.1);
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.6);
-  --pink: #ff2d78;
-  --purple: #a855f7;
-  --gold: #ffd86b;
-  --radius: 16px;
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+/* ---------------- page level ---------------- */
+
+.lamma-stage {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 4px;
 }
 
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: radial-gradient(120% 70% at 20% 0%, #2a0f3f 0%, #140823 55%, #0e0618 100%);
-  color: var(--text);
-  font-family: "SF Arabic", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
+.lamma-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 22px;
+    color: var(--ds-ink-2);
 }
 
-.app { min-height: 100dvh; display: grid; place-items: center; padding: 0; }
-
-.phone {
-  width: 100%;
-  max-width: 430px;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, #1b0b2c 0%, #150a24 100%);
-  position: relative;
-  overflow: hidden;
+.lamma-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 2px;
 }
 
-@media (min-width: 720px) {
-  .app { padding: 24px; }
-  .phone {
-    height: min(880px, calc(100dvh - 48px));
-    border-radius: 34px;
+.lamma-swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ds-ink-2);
+}
+
+.lamma-swatch i {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-block;
+    border: 1px solid var(--ds-hairline);
+}
+
+/* ---------------- device ---------------- */
+
+.lamma-phone {
+    position: relative;
+    width: 390px;
+    max-width: 100%;
+    aspect-ratio: 390 / 844;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 42px;
+    background: #140823;
+    color: #fff;
+    border: 9px solid #1c0f2e;
+    box-shadow: 0 26px 60px -28px rgba(37, 31, 33, 0.55), 0 2px 0 rgba(255, 255, 255, 0.4) inset;
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Arial", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.lamma-phone, .lamma-phone * { box-sizing: border-box; }
+
+.lamma-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.86);
+    background: linear-gradient(180deg, #2a0f3d 0%, #200d31 100%);
+}
+
+.lamma-status-icons { display: inline-flex; align-items: center; color: rgba(255, 255, 255, 0.8); }
+
+.lamma-screen {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(120% 60% at 80% 0%, rgba(214, 60, 255, 0.28) 0%, rgba(214, 60, 255, 0) 60%),
+        radial-gradient(100% 50% at 10% 100%, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 65%),
+        linear-gradient(180deg, #250d38 0%, #190a2b 55%, #140823 100%);
+    scrollbar-width: thin;
+}
+
+.lamma-pad { padding: 10px 14px 20px; }
+
+/* ---------------- tab bar ---------------- */
+
+.lamma-tabbar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    padding: 8px 6px 10px;
+    background: rgba(20, 8, 35, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+.lamma-tab {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 4px 0 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: rgba(255, 255, 255, 0.52);
+    font-family: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.lamma-tab span { line-height: 1; }
+.lamma-tab.is-active { color: #ff5fa2; }
+.lamma-tab.is-active span { font-weight: 700; }
+
+/* ---------------- top bar ---------------- */
+
+.lamma-topbar { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 12px; }
+.lamma-brand { display: flex; align-items: center; gap: 8px; }
+.lamma-brand-mark {
+    width: 28px; height: 28px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #ff3d8a, #a855f7);
+    color: #fff;
+}
+.lamma-brand-name { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; }
+.lamma-topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.lamma-icon-btn {
+    appearance: none; border: 0; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.82);
+    font-family: inherit;
+}
+.lamma-icon-btn.is-on { color: #ff5fa2; }
+
+.lamma-coins {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 216, 107, 0.28);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; color: #ffd86b;
+    cursor: pointer;
+}
+.lamma-coins:active { transform: scale(0.96); }
+
+/* ---------------- stories ---------------- */
+
+.lamma-stories {
+    display: flex; justify-content: space-between; gap: 4px;
+    padding: 2px 14px 14px; margin-inline: -14px;
+    scrollbar-width: none;
+}
+.lamma-stories::-webkit-scrollbar { display: none; }
+
+.lamma-story {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    flex: 0 0 auto; font-family: inherit; color: inherit;
+}
+
+.lamma-story-ring {
+    position: relative;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #ff3d8a, #a855f7);
+    padding: 2.5px;
+}
+.lamma-story-ring.is-live { background: linear-gradient(135deg, #ff2d55, #ff8a3d); margin-bottom: 5px; }
+.lamma-story-ring .lamma-avatar { border: 2px solid #1b0b2c; }
+
+.lamma-story-name { font-size: 11px; color: rgba(255, 255, 255, 0.72); }
+
+.lamma-live-dot {
+    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    background: #ff2d55; color: #fff;
+    font-size: 8.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 999px;
+    border: 1.5px solid #1b0b2c;
+    white-space: nowrap;
+}
+
+.lamma-avatar {
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #fff; font-weight: 700;
+    flex: 0 0 auto;
+    overflow: hidden;
+}
+
+/* ---------------- live card ---------------- */
+
+.lamma-live-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 16px;
+    background: linear-gradient(120deg, #ff2d78 0%, #b31dff 52%, #5b21b6 100%);
+    box-shadow: 0 14px 30px -18px rgba(255, 45, 120, 0.9);
+}
+
+.lamma-live-glow {
+    position: absolute; inset: -40% -20% auto auto;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.lamma-live-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.lamma-live-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(20, 8, 35, 0.55);
+    color: #fff; font-size: 10.5px; font-weight: 700;
+    padding: 4px 8px; border-radius: 999px;
+}
+
+.lamma-pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: #ff4d6d;
+    box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.35);
+}
+
+.lamma-live-listeners { font-size: 11px; color: rgba(255, 255, 255, 0.86); }
+
+.lamma-live-title { margin: 10px 0 12px; font-size: 17px; font-weight: 800; line-height: 1.4; }
+
+.lamma-live-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lamma-live-faces { display: flex; align-items: center; }
+.lamma-live-faces .lamma-avatar { border: 2px solid rgba(255, 255, 255, 0.85); margin-inline-end: -8px; }
+.lamma-live-more { margin-inline-start: 14px; font-size: 11px; color: rgba(255, 255, 255, 0.9); }
+
+.lamma-cta {
+    appearance: none; border: 0; cursor: pointer;
+    background: #fff; color: #6d1b6b;
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 9px 16px; border-radius: 999px;
+    white-space: nowrap;
+}
+.lamma-cta.is-small { font-size: 11.5px; padding: 7px 13px; }
+.lamma-balance .lamma-cta { color: #6d1b6b; }
+.lamma-live-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+.lamma-live-center .lamma-avatar { border: 3px solid rgba(255, 255, 255, 0.55); }
+.lamma-live-center small { font-size: 10.5px; color: rgba(255, 255, 255, 0.8); }
+.lamma-live-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 122px; height: 122px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
+.lamma-cta:disabled { opacity: 0.45; cursor: default; }
+
+.lamma-ghost-btn {
+    appearance: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff; font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 7px 12px; border-radius: 999px;
+}
+
+/* ---------------- feed ---------------- */
+
+.lamma-post, .lamma-thought {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.lamma-post-head { display: flex; align-items: center; gap: 9px; }
+.lamma-post-who { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.lamma-post-who strong { font-size: 13.5px; font-weight: 700; }
+.lamma-post-who span { font-size: 10.5px; color: rgba(255, 255, 255, 0.55); }
+
+.lamma-post-text { margin: 9px 0 10px; font-size: 13.5px; line-height: 1.75; color: rgba(255, 255, 255, 0.9); }
+
+.lamma-media { height: 168px; border-radius: 14px; margin-bottom: 10px; }
+
+.lamma-post-actions { display: flex; align-items: center; gap: 16px; }
+
+.lamma-action {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    color: rgba(255, 255, 255, 0.66);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 2px 0;
+}
+.lamma-action.is-on { color: #ff5fa2; }
+
+/* ---------------- media gradients ---------------- */
+
+.m1 { background: linear-gradient(135deg, #ff2d78 0%, #c026d3 48%, #6d28d9 100%); }
+.m2 { background: linear-gradient(140deg, #f472b6 0%, #a855f7 45%, #312e81 100%); }
+.m3 { background: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #a21caf 100%); }
+.m4 { background: linear-gradient(135deg, #fb923c 0%, #ec4899 55%, #7e22ce 100%); }
+.m5 { background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #4338ca 100%); }
+.m6 { background: linear-gradient(135deg, #f43f5e 0%, #b91c1c 40%, #4c1d95 100%); }
+
+/* ---------------- shorts ---------------- */
+
+.lamma-shorts { position: relative; height: 100%; display: flex; flex-direction: column; }
+
+.lamma-shorts-media { position: relative; flex: 1; min-height: 0; }
+.lamma-shorts-count {
+    position: absolute; top: 12px; inset-inline-start: 12px;
+    background: rgba(20, 8, 35, 0.5);
+    font-size: 10.5px; font-weight: 600;
+    padding: 3px 8px; border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.lamma-shorts-rail {
+    position: absolute; inset-inline-start: 10px; bottom: 96px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+
+.lamma-rail-btn {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: inherit; font-size: 9.5px; font-weight: 600;
+}
+.lamma-rail-btn.is-on { color: #ff5fa2; }
+
+.lamma-shorts-info {
+    position: absolute; inset-inline-end: 12px; inset-inline-start: 70px; bottom: 62px;
+    display: flex; flex-direction: column; gap: 4px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+.lamma-shorts-info strong { font-size: 13.5px; }
+.lamma-shorts-info p { margin: 0; font-size: 12px; line-height: 1.65; color: rgba(255, 255, 255, 0.9); }
+.lamma-shorts-audio { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: rgba(255, 255, 255, 0.78); }
+
+.lamma-shorts-nav {
+    position: absolute; inset-inline: 12px; bottom: 14px;
+    display: flex; justify-content: space-between; gap: 10px;
+}
+
+/* ---------------- video ---------------- */
+
+.lamma-video-screen { padding-bottom: 24px; }
+.lamma-player { position: relative; height: 190px; border-radius: 16px; display: grid; place-items: center; overflow: hidden; }
+.lamma-player-btn {
+    appearance: none; border: 0; cursor: pointer;
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.9); color: #3b0764;
+}
+.lamma-player-bar { position: absolute; inset-inline: 10px; bottom: 12px; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.35); }
+.lamma-player-bar span { display: block; height: 100%; border-radius: 999px; background: #fff; }
+.lamma-player-time { position: absolute; bottom: 20px; inset-inline-start: 10px; font-size: 9.5px; color: rgba(255, 255, 255, 0.85); }
+
+.lamma-video-title { margin: 12px 0 10px; font-size: 15px; font-weight: 700; line-height: 1.55; }
+.lamma-video-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+
+.lamma-chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 6px; }
+.lamma-chips::-webkit-scrollbar { display: none; }
+.lamma-chip {
+    appearance: none; cursor: pointer; flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
-  }
+    color: rgba(255, 255, 255, 0.86);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 7px 12px; border-radius: 999px;
+}
+.lamma-chip.is-on { color: #ff5fa2; border-color: rgba(255, 95, 162, 0.5); }
+
+.lamma-section-title { margin: 16px 0 8px; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.9); }
+
+.lamma-next { display: flex; flex-direction: column; gap: 8px; }
+.lamma-next-row {
+    appearance: none; cursor: pointer; text-align: start;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px; padding: 8px;
+    color: #fff; font-family: inherit;
+}
+.lamma-next-row.is-current { border-color: rgba(255, 95, 162, 0.55); background: rgba(255, 95, 162, 0.1); }
+.lamma-next-thumb { width: 64px; height: 40px; border-radius: 8px; display: grid; place-items: center; color: rgba(255, 255, 255, 0.9); flex: 0 0 auto; }
+.lamma-next-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lamma-next-text strong { font-size: 11.5px; font-weight: 600; line-height: 1.5; }
+.lamma-next-text span { font-size: 10px; color: rgba(255, 255, 255, 0.55); }
+
+/* ---------------- thoughts ---------------- */
+
+.lamma-composer {
+    border-radius: 16px; padding: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 14px;
+}
+.lamma-composer textarea {
+    width: 100%; box-sizing: border-box;
+    background: none; border: 0; resize: none;
+    color: #fff; font-family: inherit; font-size: 13px; line-height: 1.7;
+    outline: none;
+}
+.lamma-composer textarea::placeholder { color: rgba(255, 255, 255, 0.4); }
+.lamma-composer-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.lamma-composer-foot span { font-size: 10.5px; color: rgba(255, 255, 255, 0.45); }
+
+.lamma-thought-text { margin: 9px 0 10px; font-size: 13.5px; line-height: 1.85; color: rgba(255, 255, 255, 0.9); }
+.lamma-thought-foot { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: rgba(255, 255, 255, 0.55); }
+.lamma-link-btn {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: rgba(255, 255, 255, 0.7); font-family: inherit; font-size: 10.5px;
 }
 
-.screen {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background:
-    radial-gradient(90% 40% at 80% 0%, rgba(214, 60, 255, 0.22) 0%, rgba(214, 60, 255, 0) 60%),
-    radial-gradient(80% 40% at 0% 20%, rgba(255, 45, 120, 0.16) 0%, rgba(255, 45, 120, 0) 60%);
+/* ---------------- chat ---------------- */
+
+.lamma-screen-title { margin: 4px 0 12px; font-size: 19px; font-weight: 800; }
+
+.lamma-search {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 12px; padding: 10px 12px;
+    color: rgba(255, 255, 255, 0.5); font-size: 12px;
+    margin-bottom: 12px;
 }
 
-.screen::-webkit-scrollbar { width: 0; }
-
-.pad { padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
-
-/* ---------- splash ---------- */
-
-.splash { min-height: 100dvh; display: grid; place-content: center; gap: 12px; justify-items: center; }
-.splash-mark { font-size: 30px; color: var(--pink); letter-spacing: 2px; }
-.splash-name { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
-
-/* ---------- auth ---------- */
-
-.auth {
-  position: relative;
-  min-height: 100%;
-  padding: 40px 22px 28px;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(90% 50% at 20% 0%, rgba(255, 45, 120, 0.3) 0%, rgba(255, 45, 120, 0) 62%),
-    radial-gradient(90% 55% at 100% 30%, rgba(168, 85, 247, 0.34) 0%, rgba(168, 85, 247, 0) 60%);
+.lamma-chat-row {
+    appearance: none; cursor: pointer; width: 100%;
+    display: flex; align-items: center; gap: 10px;
+    background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px 2px; color: #fff; font-family: inherit; text-align: start;
 }
-.auth-glow {
-  position: absolute; inset-inline-start: -50px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.26), rgba(56, 189, 248, 0) 70%);
-  pointer-events: none;
+
+.lamma-chat-text { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.lamma-chat-text strong { font-size: 13px; font-weight: 700; }
+.lamma-chat-text span { font-size: 11px; color: rgba(255, 255, 255, 0.55); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lamma-chat-meta { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; color: rgba(255, 255, 255, 0.45); }
+.lamma-unread {
+    min-width: 18px; height: 18px; border-radius: 999px;
+    background: #ff2d78; color: #fff;
+    font-size: 10px; font-weight: 700;
+    display: grid; place-items: center; padding: 0 5px;
 }
-.auth-mark {
-  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px;
-  background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff;
-  font-size: 13px; font-weight: 800; box-shadow: 0 14px 30px rgba(255, 45, 120, 0.35);
+
+.lamma-thread { display: flex; flex-direction: column; height: 100%; }
+.lamma-thread-head {
+    display: flex; align-items: center; gap: 9px;
+    padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(20, 8, 35, 0.6);
 }
-.auth h1 { margin: 20px 0 6px; font-size: 25px; }
-.muted { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+.lamma-thread-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 
-form label { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-
-input, textarea {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 12px 14px;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  resize: none;
+.lamma-bubble {
+    max-width: 76%; padding: 8px 11px; border-radius: 14px 14px 14px 4px;
+    background: rgba(255, 255, 255, 0.1);
+    align-self: flex-start;
 }
-input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.34); font-weight: 500; }
-input:focus, textarea:focus { outline: none; border-color: rgba(255, 95, 162, 0.75); background: rgba(255, 255, 255, 0.09); }
+.lamma-bubble.is-mine { align-self: flex-end; background: linear-gradient(135deg, #ff2d78, #a855f7); border-radius: 14px 14px 4px 14px; }
+.lamma-bubble p { margin: 0; font-size: 12.5px; line-height: 1.7; }
+.lamma-bubble span { display: block; margin-top: 3px; font-size: 9px; color: rgba(255, 255, 255, 0.65); text-align: end; }
 
-.primary {
-  appearance: none; border: 0; cursor: pointer;
-  background: linear-gradient(135deg, #ffffff, #f6e9ff);
-  color: #2a0f3f; font-family: inherit; font-size: 14.5px; font-weight: 800;
-  padding: 14px; border-radius: 14px; width: 100%;
-  transition: transform 0.12s ease, opacity 0.12s ease;
+.lamma-thread-input {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.primary:active { transform: scale(0.98); }
-.primary:disabled { opacity: 0.6; }
-.primary.small { width: auto; padding: 10px 18px; font-size: 12.5px; border-radius: 12px; }
-
-.error { min-height: 16px; margin: 0 0 6px; color: #ff9fc0; font-size: 11.5px; font-weight: 600; }
-.auth-links { display: flex; justify-content: space-between; margin-top: 14px; }
-.link { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; color: #ff9fc4; font-family: inherit; font-size: 12px; font-weight: 700; }
-
-/* ---------- topbar ---------- */
-
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0 2px; }
-.brand { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; }
-.coins {
-  appearance: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 12.5px; color: var(--gold);
-  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 216, 107, 0.3);
-  padding: 6px 11px; border-radius: 999px;
+.lamma-thread-input input {
+    flex: 1; min-width: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px; padding: 9px 13px;
+    color: #fff; font-family: inherit; font-size: 12.5px; outline: none;
 }
-.pill { font-size: 11px; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, 0.07); padding: 5px 10px; border-radius: 999px; }
-.live-pill { color: #ffd0e0; background: rgba(255, 45, 85, 0.22); display: inline-flex; align-items: center; gap: 6px; }
-.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: #ff2d55; display: inline-block; animation: pulse 1.6s infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-/* ---------- composer ---------- */
-
-.composer {
-  display: flex; flex-direction: column; gap: 8px;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 12px;
+.lamma-thread-input input::placeholder { color: rgba(255, 255, 255, 0.42); }
+.lamma-send {
+    appearance: none; border: 0; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #ff2d78, #a855f7); color: #fff;
 }
-.composer.row { flex-direction: row; align-items: center; }
-.composer textarea { background: transparent; border: 0; padding: 2px; font-size: 13.5px; }
-.composer input { background: rgba(255, 255, 255, 0.05); }
-.composer .primary { align-self: flex-end; }
+.lamma-send:disabled { opacity: 0.45; cursor: default; }
 
-/* ---------- feed ---------- */
+/* ---------------- profile ---------------- */
 
-.feed { display: flex; flex-direction: column; gap: 12px; }
-.post {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+.lamma-profile { padding-bottom: 22px; }
+.lamma-cover {
+    height: 108px; position: relative;
+    background: linear-gradient(120deg, #ff2d78 0%, #a855f7 55%, #4c1d95 100%);
 }
-.post header { display: flex; align-items: center; gap: 9px; }
-.avatar {
-  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-  background: linear-gradient(135deg, #7c3aed, #db2777); font-weight: 800; font-size: 14px; flex: 0 0 auto;
+.lamma-cover-mark {
+    position: absolute; inset-inline-start: 16px; bottom: 12px;
+    font-size: 26px; font-weight: 800; color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 1px;
 }
-.avatar.big { width: 64px; height: 64px; font-size: 24px; }
-.who { display: flex; flex-direction: column; gap: 2px; }
-.who strong { font-size: 13px; }
-.who span { font-size: 10.5px; color: var(--muted); }
-.post-text { margin: 0; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
-.post-link {
-  display: inline-block; font-size: 11.5px; color: #bda4ff; text-decoration: none;
-  background: rgba(168, 85, 247, 0.16); border-radius: 10px; padding: 7px 10px; direction: ltr; text-align: left;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+
+.lamma-profile-head { display: flex; align-items: flex-end; gap: 10px; padding: 0 14px; margin-top: -28px; }
+.lamma-profile-head .lamma-avatar { border: 3px solid #1b0b2c; }
+.lamma-profile-id { display: flex; flex-direction: column; gap: 2px; flex: 1; padding-bottom: 4px; }
+.lamma-profile-id strong { font-size: 16px; font-weight: 800; }
+.lamma-profile-id span { font-size: 10.5px; color: rgba(255, 255, 255, 0.55); }
+
+.lamma-bio { margin: 10px 14px 12px; font-size: 12px; line-height: 1.75; color: rgba(255, 255, 255, 0.75); }
+
+.lamma-stats { display: flex; gap: 10px; padding: 0 14px 14px; }
+.lamma-stats div {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px; padding: 8px 4px;
 }
-.post footer { display: flex; gap: 8px; }
-.action {
-  appearance: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700;
-  color: var(--muted); background: rgba(255, 255, 255, 0.06); border: 0;
-  padding: 6px 12px; border-radius: 999px;
+.lamma-stats strong { font-size: 13px; font-weight: 800; }
+.lamma-stats span { font-size: 10px; color: rgba(255, 255, 255, 0.55); }
+
+.lamma-profile-tabs { display: flex; gap: 6px; padding: 0 14px 12px; }
+.lamma-profile-tabs button {
+    appearance: none; cursor: pointer; flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 8px 0; border-radius: 10px;
 }
-.action.is-on { color: #ff5fa2; background: rgba(255, 45, 120, 0.16); }
+.lamma-profile-tabs button.is-active { background: linear-gradient(135deg, #ff2d78, #a855f7); color: #fff; border-color: transparent; }
 
-.empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 26px 0; }
-.hint { margin: 0; color: rgba(255, 255, 255, 0.42); font-size: 10.5px; line-height: 1.7; }
-.section { margin: 6px 0 0; font-size: 14px; font-weight: 800; }
-
-/* ---------- live ---------- */
-
-.live { min-height: 100%; }
-.room {
-  display: flex; flex-direction: column; gap: 8px;
-  min-height: 220px; max-height: 46vh; overflow-y: auto;
-  background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px;
+.lamma-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 14px 14px; }
+.lamma-tile { aspect-ratio: 1; border-radius: 10px; position: relative; }
+.lamma-tile-tag {
+    position: absolute; top: 6px; inset-inline-start: 6px;
+    background: rgba(20, 8, 35, 0.6); color: #fff;
+    font-size: 8.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
 }
-.room::-webkit-scrollbar { width: 0; }
-.bubble {
-  align-self: flex-start; max-width: 86%;
-  background: rgba(255, 255, 255, 0.08); border-radius: 14px 14px 14px 4px;
-  padding: 8px 11px; display: flex; flex-direction: column; gap: 3px;
+
+.lamma-settings { padding: 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.lamma-setting {
+    display: flex; align-items: center; gap: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px; padding: 10px 12px;
+    font-size: 12px;
 }
-.bubble.mine { align-self: flex-end; background: linear-gradient(135deg, rgba(255, 45, 120, 0.32), rgba(168, 85, 247, 0.32)); border-radius: 14px 14px 4px 14px; }
-.bubble strong { font-size: 10.5px; color: #ffc7dc; }
-.bubble span { font-size: 13px; line-height: 1.6; }
+.lamma-setting-icon { display: inline-flex; color: rgba(255, 255, 255, 0.75); }
+.lamma-setting-label { flex: 1; font-weight: 600; }
+.lamma-setting-value { font-size: 10.5px; color: rgba(255, 255, 255, 0.5); }
 
-.gift-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.gift {
-  appearance: none; cursor: pointer; font-family: inherit;
-  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
-  color: var(--text); padding: 9px 0; font-size: 17px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+/* ---------------- small screens ---------------- */
+
+@media (max-width: 640px) {
+    .lamma-stage { padding: 0; }
+    .lamma-phone {
+        width: 100%;
+        border: 0;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px -22px rgba(37, 31, 33, 0.6);
+    }
+    .lamma-statusbar { padding-top: 10px; }
 }
-.gift span { font-size: 9.5px; color: var(--gold); font-weight: 700; }
 
-/* ---------- gifts ---------- */
+/* ---------------- extra pieces ---------------- */
 
-.balance {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px; border-radius: var(--radius);
-  background: linear-gradient(135deg, #ff2d78, #a855f7);
-  box-shadow: 0 16px 32px rgba(168, 85, 247, 0.28);
+.lamma-avatar-btn { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; }
+
+.lamma-subhead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lamma-subhead .lamma-screen-title { margin: 0; }
+
+/* live room */
+
+.lamma-live-room { height: 100%; display: flex; flex-direction: column; position: relative; }
+
+.lamma-live-video {
+    position: relative; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
 }
-.balance span { font-size: 12px; opacity: 0.9; }
-.balance strong { font-size: 20px; }
 
-.gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.gift-card {
-  appearance: none; cursor: pointer; font-family: inherit; color: var(--text);
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+.lamma-live-video-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+.lamma-live-host {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(20, 8, 35, 0.45);
+    padding: 5px 10px 5px 5px; border-radius: 999px;
 }
-.gift-card:active { transform: scale(0.97); border-color: rgba(255, 95, 162, 0.8); }
-.gift-emoji { font-size: 22px; }
-.gift-name { font-size: 10.5px; }
-.gift-price { font-size: 10px; font-weight: 800; color: var(--gold); }
+.lamma-live-host span { display: flex; flex-direction: column; }
+.lamma-live-host strong { font-size: 12px; font-weight: 700; }
+.lamma-live-host small { font-size: 9.5px; color: rgba(255, 255, 255, 0.72); }
 
-/* ---------- profile ---------- */
-
-.profile-head { display: flex; align-items: center; gap: 13px; }
-.profile-head div { display: flex; flex-direction: column; gap: 3px; }
-.profile-head strong { font-size: 17px; }
-.profile-head span { font-size: 11.5px; color: var(--muted); }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px; text-align: center; }
-.stats strong { display: block; font-size: 17px; }
-.stats span { font-size: 10.5px; color: var(--muted); }
-.ghost {
-  appearance: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700;
-  color: #ff9fc4; background: rgba(255, 45, 120, 0.12); border: 1px solid rgba(255, 45, 120, 0.3);
-  padding: 12px; border-radius: 13px;
+.lamma-live-viewers {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(20, 8, 35, 0.5);
+    font-size: 10.5px; font-weight: 600;
+    padding: 5px 9px; border-radius: 999px;
 }
-.ghost.wide { width: 100%; }
 
-/* ---------- tabbar ---------- */
-
-.tabbar {
-  display: grid; grid-template-columns: repeat(6, 1fr);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(18, 8, 30, 0.94);
-  backdrop-filter: blur(10px);
-  padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+.lamma-toast {
+    align-self: center;
+    background: rgba(20, 8, 35, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
 }
-.tab {
-  appearance: none; background: none; border: 0; cursor: pointer; font-family: inherit;
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  color: rgba(255, 255, 255, 0.52); font-size: 9.5px; font-weight: 600; padding: 4px 0;
+
+.lamma-live-comments { display: flex; flex-direction: column; gap: 5px; }
+.lamma-live-comments p {
+    margin: 0; align-self: flex-start; max-width: 88%;
+    background: rgba(20, 8, 35, 0.42);
+    border-radius: 999px; padding: 5px 10px;
+    font-size: 11px; line-height: 1.6;
+    color: rgba(255, 255, 255, 0.94);
 }
-.tab-icon { font-size: 15px; line-height: 1; }
-.tab.is-active { color: #ff5fa2; }
+.lamma-live-comments strong { font-weight: 700; color: #ffd0e4; margin-inline-end: 3px; }
 
-/* ---------- toast ---------- */
-
-.toast {
-  position: absolute; inset-inline: 0; bottom: 76px; margin-inline: auto;
-  width: fit-content; max-width: 80%;
-  background: rgba(20, 8, 35, 0.92); border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffd0e4; font-size: 11.5px; font-weight: 700;
-  padding: 8px 14px; border-radius: 999px;
-  animation: rise 0.18s ease;
+.lamma-live-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 10px 10px;
+    background: rgba(20, 8, 35, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lamma-live-bar input {
+    flex: 1; min-width: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px; padding: 8px 12px;
+    color: #fff; font-family: inherit; font-size: 12px; outline: none;
+}
+.lamma-live-bar input::placeholder { color: rgba(255, 255, 255, 0.42); }
+.lamma-icon-btn.is-gift { background: linear-gradient(135deg, #ff2d78, #a855f7); color: #fff; }
 
-</style>
-</head>
-<body>
-<div id="app" class="app">
-  <div class="splash"><span class="splash-mark">((•))</span><span class="splash-name">لمّة</span></div>
-</div>
-<script>
-/* لمّة — real app on Supabase (email auth, posts, likes, live text room, gifts) */
-'use strict';
+.lamma-gift-sheet {
+    position: absolute; inset-inline: 10px; bottom: 58px;
+    background: rgba(28, 12, 46, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px; padding: 10px;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+}
+.lamma-gift-sheet-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; margin-bottom: 8px; }
+.lamma-gift-sheet-head span { display: inline-flex; align-items: center; gap: 4px; color: #ffd86b; font-weight: 700; }
+.lamma-gift-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-const SUPABASE_URL = 'https://hueypdibzfntjezpvrjh.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_AWNogHzfNeMVC0iquZRT3w_7FjXc5J2';
-const STORE = 'lamma.session.v1';
+.lamma-gift-btn {
+    appearance: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 8px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: #fff; font-family: inherit; font-size: 9.5px;
+}
+.lamma-gift-btn small { color: #ffd86b; font-size: 9px; font-weight: 700; }
+
+.lamma-gift-emoji { font-size: 20px; line-height: 1.2; }
+
+/* gifts store */
+
+.lamma-balance {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-radius: 18px; padding: 14px;
+    background: linear-gradient(120deg, #ff2d78 0%, #b31dff 55%, #5b21b6 100%);
+    margin-bottom: 6px;
+}
+.lamma-balance div { display: flex; flex-direction: column; gap: 3px; }
+.lamma-balance span { font-size: 10.5px; color: rgba(255, 255, 255, 0.85); }
+.lamma-balance strong { font-size: 19px; font-weight: 800; }
+
+.lamma-packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.lamma-pack {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 10px;
+}
+.lamma-pack-coins { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #ffd86b; }
+.lamma-pack-price { font-size: 10.5px; color: rgba(255, 255, 255, 0.6); }
+
+.lamma-gift-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.lamma-gift-card {
+    appearance: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px; padding: 9px 3px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: #fff; font-family: inherit;
+}
+.lamma-gift-card.is-selected { border-color: #ff5fa2; background: rgba(255, 95, 162, 0.14); }
+.lamma-gift-name { font-size: 9.5px; }
+.lamma-gift-price { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 700; color: #ffd86b; }
+
+.lamma-gift-send {
+    position: sticky; bottom: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 12px; padding: 10px 12px;
+    background: #241036;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 -14px 24px 12px #1b0b2c;
+}
+.lamma-gift-send-info { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.lamma-gift-send-info small { font-size: 10px; color: rgba(255, 255, 255, 0.55); }
+
+.lamma-notice {
+    position: relative; z-index: 4;
+    align-self: center; margin: 12px 0 -6px;
+    background: rgba(20, 8, 35, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; color: #ffd0e4;
+}
+
+.lamma-cover-back {
+    position: absolute; top: 10px; inset-inline-end: 10px;
+    appearance: none; border: 0; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(20, 8, 35, 0.45); color: #fff;
+}
+
+/* ---------------- auth ---------------- */
+
+.lamma-auth {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 34px 20px 22px;
+    min-height: 100%;
+    background:
+        radial-gradient(90% 55% at 20% 0%, rgba(255, 45, 120, 0.32) 0%, rgba(255, 45, 120, 0) 62%),
+        radial-gradient(90% 60% at 100% 30%, rgba(168, 85, 247, 0.34) 0%, rgba(168, 85, 247, 0) 60%);
+}
+.lamma-auth-glow {
+    position: absolute; inset-inline-start: -40px; bottom: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.28), rgba(56, 189, 248, 0) 70%);
+    pointer-events: none;
+}
+.lamma-auth-mark {
+    display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 16px;
+    background: linear-gradient(135deg, #ff2d78, #a855f7);
+    color: #fff; box-shadow: 0 12px 28px rgba(255, 45, 120, 0.35);
+}
+.lamma-auth-title { margin: 18px 0 6px; font-size: 24px; font-weight: 800; }
+.lamma-auth-sub { margin: 0 0 20px; font-size: 12.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.66); }
+
+.lamma-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.lamma-field > span { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
+.lamma-field input {
+    appearance: none; width: 100%; box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px; padding: 12px 14px;
+    color: #fff; font-family: inherit; font-size: 13px; font-weight: 600;
+}
+.lamma-field input::placeholder { color: rgba(255, 255, 255, 0.32); font-weight: 500; }
+.lamma-field input:focus { outline: none; border-color: rgba(255, 95, 162, 0.75); background: rgba(255, 255, 255, 0.09); }
+
+.lamma-auth-error { margin: 2px 0 8px; font-size: 11px; font-weight: 600; color: #ff8fb4; }
+.lamma-auth-cta { width: 100%; margin-top: 6px; padding: 13px; border-radius: 14px; font-size: 14px; }
+.lamma-auth-links { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.lamma-auth-links button {
+    appearance: none; background: none; border: 0; cursor: pointer; padding: 0;
+    font-family: inherit; font-size: 11px; font-weight: 600; color: #ff9fc4;
+}
+.lamma-auth-note {
+    display: inline-flex; align-items: center; gap: 5px; align-self: center;
+    margin: 18px 0 0; padding-top: 6px;
+    font-size: 10px; color: rgba(255, 255, 255, 0.5);
+}
+.lamma-auth-demo { margin: 6px 0 0; text-align: center; font-size: 9.5px; color: rgba(255, 255, 255, 0.32); }
+
+.lamma-setting.is-action {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: inherit; width: 100%; text-align: start;
+}
+.lamma-setting.is-action .lamma-setting-label { color: #ff9fc4; }
+
+/* ---- real app shell ---- */
+html, body { height: 100%; }
+body { margin: 0; background: #140823; display: flex; justify-content: center; }
+#app { width: 100%; display: flex; justify-content: center; }
+.lamma-phone {
+  width: 100%; max-width: 460px; height: 100dvh; aspect-ratio: auto;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+@media (min-width: 520px) {
+  .lamma-phone { height: 100dvh; border-radius: 0; border-inline: 1px solid rgba(255,255,255,.06); }
+}
+.lamma-splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 100%; color: #fff; font-size: 26px; font-weight: 800; }
+.lamma-empty { margin: 14px 4px; font-size: 12.5px; color: rgba(255,255,255,.55); line-height: 1.8; }
+.lamma-auth-ok { margin: 8px 0; font-size: 12px; color: #7ef0b0; }
+.lamma-toast-top { top: 12px; bottom: auto; }
+.lamma-hint { display: flex; gap: 6px; align-items: flex-start; margin: 12px 2px 0; font-size: 11.5px; line-height: 1.8; color: rgba(255,255,255,.5); }
+.lamma-live-feed { padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 8px; }
+.lamma-live-form { display: flex; align-items: center; gap: 8px; width: 100%; }
+.lamma-live-form input { flex: 1; }
+.lamma-video-title { margin: 12px 0 4px; font-size: 15px; font-weight: 800; }
+.lamma-video-meta { margin: 0 0 8px; font-size: 11.5px; color: rgba(255,255,255,.55); }
+.lamma-video-link { display: block; margin-top: 8px; font-size: 11.5px; color: #9fc9ff; word-break: break-all; direction: ltr; }
+.lamma-player-link { position: absolute; bottom: 12px; inset-inline-end: 12px; font-size: 11px; color: #fff; text-decoration: underline; }
+.lamma-shorts-audio { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,.7); }
+.lamma-shorts-nav { position: absolute; top: 50%; inset-inline-end: 10px; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.35); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.lamma-composer { display: flex; flex-direction: column; gap: 8px; }
+.lamma-composer textarea, .lamma-composer input { width: 100%; }
+.lamma-composer .lamma-cta { align-self: flex-end; }
+.lamma-overlay { position: fixed; inset: 0; background: rgba(8,3,15,.62); display: flex; align-items: flex-end; justify-content: center; z-index: 40; }
+.lamma-sheet { width: 100%; max-width: 460px; max-height: 78dvh; background: #1b0b2c; border-radius: 20px 20px 0 0; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; }
+.lamma-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; }
+.lamma-sheet-body { padding: 4px 16px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.lamma-comment { background: rgba(255,255,255,.05); border-radius: 12px; padding: 9px 11px; }
+.lamma-comment strong { font-size: 12px; }
+.lamma-comment p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,.86); }
+.lamma-story { cursor: pointer; }
+.lamma-chat-row { cursor: pointer; }
+.lamma-live-comments p { margin: 0 0 4px; }
+
+</style></head><body><div id="app"></div><script>
+/* لمّة — real app on Supabase (vanilla JS, no build step) */
+const SUPA = 'https://hueypdibzfntjezpvrjh.supabase.co';
+const KEY = 'sb_publishable_AWNogHzfNeMVC0iquZRT3w_7FjXc5J2';
+const STORE = 'lamma.session.v3';
+
+const ICONS = {
+  home: '<path d="M3 10.2 12 3l9 7.2V21h-6v-6H9v6H3z"/>',
+  short: '<path d="M13 2 4.5 13.5H11L9.5 22 19 9.8h-6.4z"/>',
+  video: '<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 11 6-3.4v8.8l-6-3.4z"/>',
+  pen: '<path d="M4 20h4l11-11-4-4L4 16z"/><path d="m14 5 4 4"/>',
+  live: '<circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a7.8 7.8 0 0 0 0 11M17.5 6.5a7.8 7.8 0 0 1 0 11M3.6 3.6a11.8 11.8 0 0 0 0 16.8M20.4 3.6a11.8 11.8 0 0 1 0 16.8"/>',
+  gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13.5h17M12 9v11.5"/><path d="M12 9C10.5 6 8.5 5 7.4 6.2 6.2 7.4 8 9 12 9zM12 9c1.5-3 3.5-4 4.6-2.8C17.8 7.4 16 9 12 9z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.9-3.8 3.8-6 7.5-6s6.6 2.2 7.5 6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 9.6h3.2a1.9 1.9 0 0 1 0 3.8H9.6"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 3.1C19.5 15.4 12 20 12 20z"/>',
+  comment: '<path d="M21 11.6c0 4.2-4 7.6-9 7.6-1 0-2-.1-2.9-.4L4 21l1.3-3.6C3.9 16 3 13.9 3 11.6 3 7.4 7 4 12 4s9 3.4 9 7.6z"/>',
+  share: '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V4M8 8l4-4 4 4"/>',
+  play: '<path d="M8 5.5 19 12 8 18.5z"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  send: '<path d="M4 12 20 4l-8 16-2-6z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  bell: '<path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16z"/><path d="M10 21h4"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  chevron: '<path d="M9 5l7 7-7 7"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>'
+};
+const icon = (n, size = 22, filled = false) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${filled ? 0 : 1.6}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
 
 const GIFT_LIST = [
-  { id: 'rose', emoji: '✿', name: 'وردة', coins: 10 },
-  { id: 'heart', emoji: '♥', name: 'قلب', coins: 50 },
-  { id: 'star', emoji: '★', name: 'نجمة', coins: 90 },
-  { id: 'crown', emoji: '♛', name: 'تاج', coins: 199 },
-  { id: 'bear', emoji: '☻', name: 'دبدوب', coins: 499 },
-  { id: 'gift', emoji: '✦', name: 'علبة هدايا', coins: 999 },
+  { id: 'rose', emoji: '🌹', name: 'وردة', coins: 10 },
+  { id: 'heart', emoji: '❤️', name: 'قلب', coins: 50 },
+  { id: 'star', emoji: '⭐', name: 'نجمة', coins: 90 },
+  { id: 'crown', emoji: '👑', name: 'تاج', coins: 199 },
+  { id: 'bear', emoji: '🧸', name: 'دبدوب', coins: 499 },
+  { id: 'box', emoji: '🎁', name: 'علبة هدايا', coins: 999 },
+  { id: 'car', emoji: '🚗', name: 'عربية', coins: 1999 },
+  { id: 'castle', emoji: '🏰', name: 'قصر', coins: 5000 }
+];
+const PACKS = [
+  { coins: 100, price: '15 ج' },
+  { coins: 500, price: '60 ج' },
+  { coins: 1200, price: '130 ج' },
+  { coins: 3000, price: '300 ج' }
+];
+const TABBAR = [
+  { id: 'home', label: 'الرئيسية', icon: 'home' },
+  { id: 'shorts', label: 'شورت', icon: 'short' },
+  { id: 'video', label: 'فيديو', icon: 'video' },
+  { id: 'thoughts', label: 'خواطر', icon: 'pen' },
+  { id: 'live', label: 'لايف', icon: 'live' },
+  { id: 'gifts', label: 'الهدايا', icon: 'gift' }
 ];
 
-const state = {
-  session: null,
-  profile: null,
-  tab: 'home',
-  feed: [],
-  shorts: [],
-  videos: [],
-  messages: [],
-  busy: false,
-  toast: '',
-  authMode: 'in',
+const S = {
+  session: null, profile: null, posts: [], likes: new Set(), people: [],
+  live: [], dms: [], comments: {}, tab: 'home', overlay: null, openChat: null,
+  shortIndex: 0, playing: true, authMode: 'in', authBusy: false, authError: '',
+  authNotice: '', toast: '', giftSheet: false, selectedGift: 'rose', notice: '',
+  pendingEmail: '', resetMode: false, loading: true
 };
-
-/* ------------------------------ storage ------------------------------ */
-
-function loadSession() {
-  try {
-    const raw = localStorage.getItem(STORE);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || !parsed.access_token) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function saveSession(session) {
-  state.session = session;
-  if (session) localStorage.setItem(STORE, JSON.stringify(session));
-  else localStorage.removeItem(STORE);
-}
-
-/* ------------------------------ api ------------------------------ */
-
-async function api(path, options = {}) {
-  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(options.headers || {}) };
-  if (state.session?.access_token) headers.Authorization = `Bearer ${state.session.access_token}`;
-  const response = await fetch(`${SUPABASE_URL}${path}`, { ...options, headers });
-  const text = await response.text();
-  let body = null;
-  try {
-    body = text ? JSON.parse(text) : null;
-  } catch {
-    body = text;
-  }
-  if (!response.ok) {
-    const message = (body && (body.msg || body.message || body.error_description || body.error)) || `خطأ ${response.status}`;
-    throw new Error(translateError(message));
-  }
-  return body;
-}
-
-function translateError(message) {
-  const text = String(message);
-  if (/Invalid login credentials/i.test(text)) return 'الإيميل أو كلمة السر غلط';
-  if (/User already registered/i.test(text)) return 'الإيميل ده معمول بيه حساب قبل كده، ادخل بدل ما تعمل حساب';
-  if (/Password should be at least/i.test(text)) return 'كلمة السر لازم 6 حروف على الأقل';
-  if (/Unable to validate email/i.test(text)) return 'اكتب إيميل صحيح';
-  if (/not enough coins/i.test(text)) return 'الرصيد مش كفاية';
-  if (/rate limit|too many/i.test(text)) return 'حاول تاني بعد شوية';
-  return text;
-}
-
-const auth = {
-  signUp: (email, password, name) =>
-    api('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password, data: { name } }) }),
-  signIn: (email, password) =>
-    api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  user: () => api('/auth/v1/user'),
-};
-
-const db = {
-  profile: () => api(`/rest/v1/profiles?id=eq.${state.session.user.id}&select=*`).then((rows) => rows[0]),
-  people: () => api('/rest/v1/profiles?select=id,name'),
-  posts: (kind) =>
-    api(`/rest/v1/posts?kind=eq.${kind}&select=id,user_id,text,link,created_at&order=created_at.desc&limit=50`),
-  likes: () => api('/rest/v1/likes?select=post_id,user_id'),
-  createPost: (text, kind, link) =>
-    api('/rest/v1/posts', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify({ user_id: state.session.user.id, text, kind, link: link || null }),
-    }),
-  like: (postId) =>
-    api('/rest/v1/likes', {
-      method: 'POST',
-      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify({ post_id: postId, user_id: state.session.user.id }),
-    }),
-  unlike: (postId) => api(`/rest/v1/likes?post_id=eq.${postId}&user_id=eq.${state.session.user.id}`, { method: 'DELETE' }),
-  messages: (room) =>
-    api(`/rest/v1/messages?room=eq.${room}&select=id,user_id,text,created_at&order=created_at.desc&limit=60`),
-  sendMessage: (room, text) =>
-    api('/rest/v1/messages', {
-      method: 'POST',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ user_id: state.session.user.id, room, text }),
-    }),
-  sendGift: (giftId, coins, to) =>
-    api('/rest/v1/rpc/send_gift', { method: 'POST', body: JSON.stringify({ p_gift: giftId, p_coins: coins, p_to: to || null }) }),
-};
-
-/* ------------------------------ helpers ------------------------------ */
-
-const el = (html) => {
-  const template = document.createElement('template');
-  template.innerHTML = html.trim();
-  return template.content.firstElementChild;
-};
-
-const esc = (value) =>
-  String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 const money = (n) => Number(n || 0).toLocaleString('en-US');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (sel) => document.querySelector(sel);
 
-function timeAgo(iso) {
-  const diff = Math.max(0, Date.now() - new Date(iso).getTime()) / 1000;
-  if (diff < 60) return 'دلوقتي';
-  if (diff < 3600) return `من ${Math.floor(diff / 60)} دقيقة`;
-  if (diff < 86400) return `من ${Math.floor(diff / 3600)} ساعة`;
-  return `من ${Math.floor(diff / 86400)} يوم`;
+function toast(text) { S.toast = text; render(); clearTimeout(toast._t); toast._t = setTimeout(() => { S.toast = ''; render(); }, 2600); }
+
+/* ---------------- API ---------------- */
+async function api(path, { method = 'GET', body, token, prefer } = {}) {
+  const res = await fetch(SUPA + path, {
+    method,
+    headers: {
+      apikey: KEY,
+      Authorization: 'Bearer ' + (token || (S.session && S.session.access_token) || KEY),
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(prefer ? { Prefer: prefer } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+  if (!res.ok) {
+    let msg = (data && (data.msg || data.message || data.error_description || data.error)) || ('خطأ ' + res.status);
+    if (/not confirmed/i.test(msg)) msg = 'الإيميل لسه متأكدش. افتح اللينك اللي وصلك على الإيميل الأول.';
+    else if (/invalid login/i.test(msg)) msg = 'الإيميل أو كلمة السر غلط.';
+    else if (/after \d+ seconds|rate limit/i.test(msg)) msg = 'استنى شوية وجرب تاني (حد الإرسال).';
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return data;
+}
+async function auth(path, body) {
+  return api('/auth/v1' + path, { method: 'POST', body, token: KEY });
 }
 
-function toast(text) {
-  state.toast = text;
+function saveSession(s) {
+  S.session = s;
+  if (s) localStorage.setItem(STORE, JSON.stringify(s)); else localStorage.removeItem(STORE);
+}
+async function refreshSession() {
+  if (!S.session || !S.session.refresh_token) return false;
+  try {
+    const s = await auth('/token?grant_type=refresh_token', { refresh_token: S.session.refresh_token });
+    if (s && s.access_token) { saveSession(s); return true; }
+  } catch (e) { }
+  return false;
+}
+async function call(path, opts = {}) {
+  try { return await api(path, opts); }
+  catch (e) {
+    if (e.status === 401 && await refreshSession()) return api(path, opts);
+    throw e;
+  }
+}
+
+/* ---------------- data ---------------- */
+async function loadAll() {
+  const me = S.session.user.id;
+  const [profiles, posts, likes, live, dms, comments] = await Promise.all([
+    call('/rest/v1/profiles?select=id,name,bio,coins&limit=200'),
+    call('/rest/v1/posts?select=id,user_id,kind,text,link,created_at&order=created_at.desc&limit=200'),
+    call('/rest/v1/likes?select=post_id,user_id'),
+    call('/rest/v1/messages?select=id,user_id,text,created_at&room=eq.general&order=created_at.asc&limit=200'),
+    call('/rest/v1/dm_messages?select=id,from_id,to_id,text,created_at&or=(from_id.eq.' + me + ',to_id.eq.' + me + ')&order=created_at.asc&limit=300'),
+    call('/rest/v1/comments?select=id,post_id,user_id,text,created_at&order=created_at.asc&limit=500')
+  ]);
+  S.people = profiles || [];
+  S.posts = posts || [];
+  S.likes = new Set((likes || []).map((l) => l.post_id + ':' + l.user_id));
+  S.live = live || [];
+  S.dms = dms || [];
+  S.comments = {};
+  (comments || []).forEach((c) => { (S.comments[c.post_id] = S.comments[c.post_id] || []).push(c); });
+  const mine = S.people.find((p) => p.id === me);
+  if (mine) S.profile = mine;
+  S.loading = false;
+}
+
+const person = (id) => S.people.find((p) => p.id === id) || { name: 'عضو لمّة', id };
+const handleOf = (id) => '@' + (person(id).name || 'lamma').split(' ')[0];
+const gradient = (id) => 'm' + ((Number(id) % 6) + 1);
+function rel(iso) {
+  const d = new Date(iso).getTime(); const m = Math.max(0, Math.round((Date.now() - d) / 60000));
+  if (m < 1) return 'دلوقتي';
+  if (m < 60) return 'من ' + m + ' دقيقة';
+  const h = Math.round(m / 60); if (h < 24) return 'من ' + h + ' ساعة';
+  const days = Math.round(h / 24); return days === 1 ? 'أمس' : 'من ' + days + ' يوم';
+}
+const likesOf = (id) => [...S.likes].filter((k) => k.startsWith(id + ':')).length;
+const likedByMe = (id) => !!(S.session && S.likes.has(id + ':' + S.session.user.id));
+const ofKind = (k) => S.posts.filter((p) => p.kind === k);
+const myName = () => (S.profile && S.profile.name) || 'مودي';
+const myInitial = () => myName().slice(0, 1);
+const myCoins = () => (S.profile ? S.profile.coins : 0);
+
+/* ---------------- auth flows ---------------- */
+async function signIn(email, password) {
+  const s = await auth('/token?grant_type=password', { email, password });
+  saveSession(s); await boot();
+}
+async function signUp(email, password) {
+  const r = await auth('/signup', { email, password });
+  if (r && r.access_token) { saveSession(r); await boot(); return 'in'; }
+  return 'verify';
+}
+async function resetPassword(email) {
+  await auth('/recover', { email });
+}
+
+/* ---------------- boot ---------------- */
+async function boot() {
+  S.loading = true; render();
+  try { await loadAll(); } catch (e) { S.loading = false; toast('مش قادر أحمل البيانات: ' + e.message); }
   render();
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => {
-    state.toast = '';
-    render();
-  }, 2600);
+  if (!boot._timer) boot._timer = setInterval(async () => {
+    if (!S.session) return;
+    if (document.hidden) return;
+    try {
+      const me = S.session.user.id;
+      const [live, dms] = await Promise.all([
+        call('/rest/v1/messages?select=id,user_id,text,created_at&room=eq.general&order=created_at.asc&limit=200'),
+        call('/rest/v1/dm_messages?select=id,from_id,to_id,text,created_at&or=(from_id.eq.' + me + ',to_id.eq.' + me + ')&order=created_at.asc&limit=300')
+      ]);
+      const changed = JSON.stringify(live) !== JSON.stringify(S.live) || JSON.stringify(dms) !== JSON.stringify(S.dms);
+      S.live = live || []; S.dms = dms || [];
+      if (changed && (S.tab === 'live' || S.overlay === 'chat')) render();
+    } catch (e) { }
+  }, 3500);
 }
 
-/* ------------------------------ views ------------------------------ */
+/* ---------------- views ---------------- */
+function avatar(initial, size) { return `<span class="lamma-avatar" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px">${esc(initial)}</span>`; }
+function topbar() {
+  return `<div class="lamma-topbar">
+    <div class="lamma-brand"><span class="lamma-brand-mark">${icon('live', 15)}</span><span class="lamma-brand-name">لمّة</span></div>
+    <div class="lamma-topbar-actions">
+      <button type="button" class="lamma-icon-btn" data-act="search" aria-label="بحث">${icon('search', 18)}</button>
+      <button type="button" class="lamma-icon-btn" data-act="open-chat" aria-label="الدردشة">${icon('comment', 18)}</button>
+      <button type="button" class="lamma-coins" data-act="tab:gifts" aria-label="متجر الهدايا">${icon('coin', 14)} ${money(myCoins())}</button>
+      <button type="button" class="lamma-avatar-btn" data-act="open-profile" aria-label="الملف الشخصي">${avatar(myInitial(), 30)}</button>
+    </div>
+  </div>`;
+}
 
-function authView() {
-  const isUp = state.authMode === 'up';
-  return `
-    <div class="auth">
-      <div class="auth-glow"></div>
-      <span class="auth-mark">((•))</span>
-      <h1>${isUp ? 'اعمل حساب في لمّة' : 'ادخل اللمّة'}</h1>
-      <p class="muted">بالإيميل وكلمة السر، والدخول محفوظ على الجهاز.</p>
-      <form id="auth-form" autocomplete="on">
-        ${isUp ? '<label>الاسم<input name="name" type="text" placeholder="اسمك" required></label>' : ''}
-        <label>البريد الإلكتروني<input name="email" type="email" dir="ltr" placeholder="you@example.com" required></label>
-        <label>كلمة السر<input name="password" type="password" dir="ltr" placeholder="••••••••" minlength="6" required></label>
-        <p class="error" id="auth-error"></p>
-        <button class="primary" type="submit">${isUp ? 'اعمل الحساب' : 'دخول'}</button>
-      </form>
-      <div class="auth-links">
-        <button class="link" data-auth-mode="${isUp ? 'in' : 'up'}">${isUp ? 'عندك حساب؟ ادخل' : 'معندكش حساب؟ اعمل حساب'}</button>
+function postCard(p, i) {
+  const liked = likedByMe(p.id);
+  const comments = (S.comments[p.id] || []).length;
+  return `<article class="lamma-post">
+    <header class="lamma-post-head">
+      ${avatar(person(p.user_id).name.slice(0, 1), 36)}
+      <div class="lamma-post-who"><strong>${esc(person(p.user_id).name)}</strong><span><bdi dir="ltr">${esc(handleOf(p.user_id))}</bdi> · ${rel(p.created_at)}</span></div>
+      <button type="button" class="lamma-icon-btn" data-act="post-menu:${p.id}" aria-label="خيارات">${icon('chevron', 18)}</button>
+    </header>
+    <p class="lamma-post-text">${esc(p.text)}</p>
+    ${p.kind === 'thought' && i % 2 === 0 ? `<div class="lamma-media ${gradient(p.id)}" role="img" aria-label="صورة المنشور"></div>` : ''}
+    <footer class="lamma-post-actions">
+      <button type="button" class="lamma-action${liked ? ' is-on' : ''}" data-act="like:${p.id}" aria-pressed="${liked}">${icon('heart', 19, liked)} ${money(likesOf(p.id))}</button>
+      <button type="button" class="lamma-action" data-act="comments:${p.id}">${icon('comment', 19)} ${money(comments)}</button>
+      <button type="button" class="lamma-action" data-act="share:${p.id}">${icon('share', 19)} ${money(0)}</button>
+    </footer>
+  </article>`;
+}
+
+function homeView() {
+  const thoughts = ofKind('thought');
+  const liveRoom = S.live.slice(-4);
+  return `<div class="lamma-pad">
+    ${topbar()}
+    <div class="lamma-stories">
+      <button type="button" class="lamma-story" data-act="story-new"><span class="lamma-story-ring"><span class="lamma-avatar" style="width:32px;height:32px;font-size:13px">${esc(myInitial())}</span></span><span class="lamma-story-name">لمّتك</span></button>
+      ${S.people.filter((p) => p.id !== S.session.user.id).slice(0, 5).map((p, i) => `<button type="button" class="lamma-story" data-act="story:${esc(p.name)}"><span class="lamma-story-ring${i === 0 ? ' is-live' : ''}">${avatar(p.name.slice(0, 1), 32)}${i === 0 ? '<span class="lamma-live-dot">لايف</span>' : ''}</span><span class="lamma-story-name">${esc(p.name.split(' ')[0])}</span></button>`).join('')}
+    </div>
+    <div class="lamma-live-card">
+      <div class="lamma-live-glow" aria-hidden="true"></div>
+      <div class="lamma-live-top"><span class="lamma-live-badge"><span class="lamma-pulse"></span>غرفة اللايف</span><span class="lamma-live-listeners">${money(S.live.length)} رسالة</span></div>
+      <h3 class="lamma-live-title">لمّة الصعايدة الكبيرة</h3>
+      <div class="lamma-live-bottom">
+        <div class="lamma-live-faces">${S.people.slice(0, 3).map((p) => avatar(p.name.slice(0, 1), 28)).join('')}<span class="lamma-live-more">+${Math.max(0, S.people.length - 3)}</span></div>
+        <button type="button" class="lamma-cta" data-act="tab:live">ادخل اللمّة</button>
       </div>
-    </div>`;
+      ${liveRoom.length ? `<p class="lamma-live-listeners" style="margin:8px 0 0">${esc(liveRoom[liveRoom.length - 1].text).slice(0, 60)}</p>` : ''}
+    </div>
+    ${thoughts.length ? thoughts.map(postCard).join('') : '<p class="lamma-empty">مفيش خواطر لسه، اكتب أول واحدة من تاب الخواطر.</p>'}
+  </div>`;
 }
 
-function postCard(post, likes, mine) {
-  const likeCount = likes.filter((like) => like.post_id === post.id).length;
-  const liked = likes.some((like) => like.post_id === post.id && like.user_id === state.session.user.id);
-  const author = (state.people && state.people[post.user_id]) || 'حد في اللمة';
-  return `
-    <article class="post" data-post="${post.id}">
-      <header>
-        <span class="avatar">${esc(author.slice(0, 1))}</span>
-        <div class="who"><strong>${esc(author)}</strong><span>${timeAgo(post.created_at)}${mine ? ' · أنت' : ''}</span></div>
-      </header>
-      <p class="post-text">${esc(post.text)}</p>
-      ${post.link ? `<a class="post-link" href="${esc(post.link)}" target="_blank" rel="noreferrer noopener">${esc(post.link.replace(/^https?:\/\//, ''))}</a>` : ''}
-      <footer>
-        <button class="action ${liked ? 'is-on' : ''}" data-like="${post.id}">${liked ? '♥' : '♡'} ${money(likeCount)}</button>
-      </footer>
-    </article>`;
+function shortsView() {
+  const list = ofKind('short');
+  if (!list.length) return `<div class="lamma-pad">${topbar()}<p class="lamma-empty">مفيش شورتس لسه. انشر أول شورت من هنا.</p>${composer('short')}</div>`;
+  const p = list[S.shortIndex % list.length];
+  const liked = likedByMe(p.id);
+  return `<div class="lamma-shorts">
+    <div class="lamma-shorts-media ${gradient(p.id)}" aria-hidden="true"><span class="lamma-shorts-count">${(S.shortIndex % list.length) + 1} / ${list.length}</span></div>
+    <div class="lamma-shorts-rail">
+      ${avatar(person(p.user_id).name.slice(0, 1), 44)}
+      <button type="button" class="lamma-rail-btn${liked ? ' is-on' : ''}" data-act="like:${p.id}">${icon('heart', 24, liked)}<span>${money(likesOf(p.id))}</span></button>
+      <button type="button" class="lamma-rail-btn" data-act="comments:${p.id}">${icon('comment', 24)}<span>${money((S.comments[p.id] || []).length)}</span></button>
+      <button type="button" class="lamma-rail-btn" data-act="tab:gifts">${icon('gift', 24)}<span>هدايا</span></button>
+      <button type="button" class="lamma-rail-btn" data-act="share:${p.id}">${icon('share', 24)}<span>شارك</span></button>
+    </div>
+    <div class="lamma-shorts-info">
+      <strong>${esc(person(p.user_id).name)}</strong>
+      <p>${esc(p.text)}</p>
+      <span class="lamma-shorts-audio">${icon('play', 12)} ${p.link ? 'رابط فيديو' : 'صوت أصلي'}</span>
+      ${p.link ? `<a class="lamma-cta is-small" href="${esc(p.link)}" target="_blank" rel="noopener" style="text-decoration:none">افتح الفيديو</a>` : ''}
+    </div>
+    <button type="button" class="lamma-shorts-nav" data-act="short-next" aria-label="التالي">${icon('chevron', 22)}</button>
+    ${composer('short')}
+  </div>`;
 }
 
-function homeView(likes) {
-  return `
-    <div class="pad">
-      <header class="topbar">
-        <span class="brand">لمّة</span>
-        <button class="coins" data-tab="gifts">${money(state.profile.coins)} كوين</button>
-      </header>
-      <form id="post-form" class="composer">
-        <textarea name="text" rows="2" maxlength="600" placeholder="اكتب خاطرة…" required></textarea>
-        <button class="primary small" type="submit">انشر</button>
-      </form>
-      <div class="feed">
-        ${
-          state.feed.length
-            ? state.feed.map((post) => postCard(post, likes, post.user_id === state.session.user.id)).join('')
-            : '<p class="empty">مفيش خواطر لسه. اكتب أول واحدة فوق.</p>'
-        }
-      </div>
-    </div>`;
+function videoView() {
+  const list = ofKind('video');
+  const p = list[0];
+  return `<div class="lamma-pad">
+    ${topbar()}
+    <h3 class="lamma-screen-title">فيديو</h3>
+    ${p ? `<div class="lamma-player ${gradient(p.id)}">
+      <button type="button" class="lamma-player-btn" data-act="video-toggle" aria-label="${S.playing ? 'إيقاف' : 'تشغيل'}">${icon(S.playing ? 'pause' : 'play', 26, true)}</button>
+      ${p.link ? `<a class="lamma-player-link" href="${esc(p.link)}" target="_blank" rel="noopener">فتح الفيديو على يوتيوب</a>` : ''}
+    </div>
+    <h3 class="lamma-video-title">${esc(p.text)}</h3>
+    <p class="lamma-video-meta">${esc(person(p.user_id).name)} · ${rel(p.created_at)}</p>
+    <div class="lamma-post-actions">
+      <button type="button" class="lamma-action${likedByMe(p.id) ? ' is-on' : ''}" data-act="like:${p.id}">${icon('heart', 19, likedByMe(p.id))} ${money(likesOf(p.id))}</button>
+      <button type="button" class="lamma-action" data-act="comments:${p.id}">${icon('comment', 19)} ${money((S.comments[p.id] || []).length)}</button>
+      <button type="button" class="lamma-action" data-act="share:${p.id}">${icon('share', 19)} مشاركة</button>
+    </div>` : '<p class="lamma-empty">مفيش فيديوهات لسه.</p>'}
+    ${composer('video')}
+    ${list.slice(1).map((v) => `<article class="lamma-post"><header class="lamma-post-head">${avatar(person(v.user_id).name.slice(0, 1), 36)}<div class="lamma-post-who"><strong>${esc(v.text)}</strong><span>${esc(person(v.user_id).name)} · ${rel(v.created_at)}</span></div></header>${v.link ? `<a class="lamma-video-link" href="${esc(v.link)}" target="_blank" rel="noopener">${esc(v.link)}</a>` : ''}</article>`).join('')}
+  </div>`;
 }
 
-function shortsView(likes, kind) {
-  const list = kind === 'short' ? state.shorts : state.videos;
-  const label = kind === 'short' ? 'شورت' : 'فيديو';
-  return `
-    <div class="pad">
-      <header class="topbar"><span class="brand">${label}</span><span class="pill">روابط ${label === 'شورت' ? 'قصيرة' : 'فيديو'}</span></header>
-      <form id="clip-form" class="composer" data-kind="${kind}">
-        <textarea name="text" rows="1" maxlength="200" placeholder="اكتب وصف ${label}…" required></textarea>
-        <input name="link" type="url" dir="ltr" placeholder="https://youtu.be/…" required>
-        <button class="primary small" type="submit">انشر</button>
-      </form>
-      <p class="hint">الفيديو هنا بيتحفظ كرابط (يوتيوب أو لينك mp4) — الفري تير مش بيشيل رفع فيديوهات.</p>
-      <div class="feed">
-        ${
-          list.length
-            ? list.map((post) => postCard(post, likes, post.user_id === state.session.user.id)).join('')
-            : `<p class="empty">مفيش ${label} لسه.</p>`
-        }
-      </div>
-    </div>`;
+function thoughtsView() {
+  const list = ofKind('thought');
+  return `<div class="lamma-pad">
+    ${topbar()}
+    <h3 class="lamma-screen-title">خواطر</h3>
+    ${composer('thought')}
+    ${list.map(postCard).join('')}
+  </div>`;
+}
+
+function composer(kind) {
+  const label = kind === 'thought' ? 'اكتب خاطرة…' : kind === 'short' ? 'وصف الشورت…' : 'عنوان الفيديو…';
+  return `<form class="lamma-composer" data-form="post" data-kind="${kind}">
+    <textarea name="text" rows="2" maxlength="400" placeholder="${label}" required></textarea>
+    ${kind !== 'thought' ? `<input name="link" type="url" dir="ltr" placeholder="https://youtu.be/…" required>` : ''}
+    <button type="submit" class="lamma-cta is-small">انشر</button>
+  </form>`;
 }
 
 function liveView() {
-  const rows = [...state.messages].reverse();
-  return `
-    <div class="pad live">
-      <header class="topbar">
-        <span class="brand">لايف اللمة</span>
-        <span class="pill live-pill"><i></i> غرفة نصية</span>
-      </header>
-      <p class="hint">غرفة اللايف هنا نصية وبتتحدث لحظيًا. البث بالفيديو محتاج سيرفر بث، وده مش متاح في النسخة المجانية.</p>
-      <div class="room" id="room">
-        ${
-          rows.length
-            ? rows
-                .map(
-                  (message) => `
-            <div class="bubble ${message.user_id === state.session.user.id ? 'mine' : ''}">
-              <strong>${esc((state.people && state.people[message.user_id]) || 'حد')}</strong>
-              <span>${esc(message.text)}</span>
-            </div>`
-                )
-                .join('')
-            : '<p class="empty">مفيش كلام في الغرفة لسه. ابدأ انت.</p>'
-        }
+  const rows = S.live.slice(-30);
+  const lastGift = S.notice;
+  return `<div class="lamma-live-room">
+    <div class="lamma-live-video ${gradient(3)}" aria-hidden="true">
+      <div class="lamma-live-video-top">
+        <span class="lamma-live-host">${avatar('ل', 30)}<span><strong>غرفة لمّة</strong><small>لايف · نصي · بيتحدث لوحده</small></span></span>
+        <span class="lamma-live-viewers">${icon('eye', 14)} ${money(rows.length)}</span>
       </div>
-      <div class="gift-row">
-        ${GIFT_LIST.slice(0, 4)
-          .map((gift) => `<button class="gift" data-gift="${gift.id}">${gift.emoji}<span>${gift.coins}</span></button>`)
-          .join('')}
+      <span class="lamma-live-center"><span class="lamma-live-ring"></span>${avatar('ل', 78)}<small>لمّة اللايف</small></span>
+      ${S.toast ? `<div class="lamma-toast">${esc(S.toast)}</div>` : ''}
+      <div class="lamma-live-comments">
+        ${rows.slice(-4).map((m) => `<p><strong>${esc(person(m.user_id).name.split(' ')[0])}</strong> ${esc(m.text)}</p>`).join('') || '<p>لسه مفيش كلام… ابدأ انت</p>'}
       </div>
-      <form id="msg-form" class="composer row">
-        <input name="text" type="text" maxlength="400" placeholder="اكتب في اللايف…" required>
-        <button class="primary small" type="submit">ابعت</button>
+    </div>
+    <div class="lamma-live-bar">
+      <form class="lamma-live-form" data-form="live"><input name="text" placeholder="اكتب تعليق…" aria-label="تعليق على اللايف" autocomplete="off">
+        <button type="button" class="lamma-icon-btn is-gift" data-act="gift-sheet" aria-label="هدية">${icon('gift', 19)}</button>
+        <button type="submit" class="lamma-send" aria-label="إرسال">${icon('send', 17, true)}</button>
       </form>
-    </div>`;
+    </div>
+    ${S.giftSheet ? giftSheet() : ''}
+    ${lastGift ? `<p class="lamma-notice" role="status">${esc(lastGift)}</p>` : ''}
+    <div class="lamma-live-feed">
+      ${rows.map((m) => `<div class="lamma-bubble"><p>${esc(m.text)}</p><span>${esc(person(m.user_id).name.split(' ')[0])} · ${rel(m.created_at)}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function giftSheet() {
+  return `<div class="lamma-gift-sheet">
+    <div class="lamma-gift-sheet-head"><strong>ابعت هدية</strong><span>${icon('coin', 13)} ${money(myCoins())}</span></div>
+    <div class="lamma-gift-sheet-grid">
+      ${GIFT_LIST.slice(0, 4).map((g) => `<button type="button" class="lamma-gift-btn" data-act="send-gift:${g.id}"><span class="lamma-gift-emoji">${g.emoji}</span><span>${g.name}</span><small>${money(g.coins)}</small></button>`).join('')}
+    </div>
+  </div>`;
 }
 
 function giftsView() {
-  return `
-    <div class="pad">
-      <header class="topbar"><span class="brand">الهدايا</span></header>
-      <div class="balance">
-        <span>رصيدك</span>
-        <strong>${money(state.profile.coins)} كوين</strong>
-      </div>
-      <h2 class="section">اختار هدية</h2>
-      <div class="gift-grid">
-        ${GIFT_LIST.map(
-          (gift) => `<button class="gift-card" data-gift="${gift.id}">
-            <span class="gift-emoji">${gift.emoji}</span>
-            <span class="gift-name">${gift.name}</span>
-            <span class="gift-price">${gift.coins} كوين</span>
-          </button>`
-        ).join('')}
-      </div>
-      <p class="hint">الهدية بتتخصم من رصيدك فعليًا وتتسجل في الداتابيس. شحن الكوينز بفلوس لسه مش متوصل (محتاج حساب دفع).</p>
-    </div>`;
+  const gift = GIFT_LIST.find((g) => g.id === S.selectedGift) || GIFT_LIST[0];
+  return `<div class="lamma-pad">
+    <h3 class="lamma-screen-title">الهدايا</h3>
+    <div class="lamma-balance"><div><span>رصيدك</span><strong>${money(myCoins())} كوين</strong></div><button type="button" class="lamma-cta is-small" data-act="charge">اشحن</button></div>
+    <h4 class="lamma-section-title">باقات الكوينز</h4>
+    <div class="lamma-packs">${PACKS.map((p) => `<button type="button" class="lamma-pack" data-act="charge"><span class="lamma-pack-coins">${icon('coin', 15)} ${money(p.coins)}</span><span class="lamma-pack-price">${p.price}</span></button>`).join('')}</div>
+    <h4 class="lamma-section-title">اختار هدية</h4>
+    <div class="lamma-gift-grid">${GIFT_LIST.map((g) => `<button type="button" class="lamma-gift-card${g.id === gift.id ? ' is-selected' : ''}" data-act="pick-gift:${g.id}"><span class="lamma-gift-emoji">${g.emoji}</span><span class="lamma-gift-name">${g.name}</span><span class="lamma-gift-price">${icon('coin', 12)} ${money(g.coins)}</span></button>`).join('')}</div>
+    ${S.notice ? `<p class="lamma-notice" role="status">${esc(S.notice)}</p>` : ''}
+    <div class="lamma-gift-send">
+      <span class="lamma-gift-send-info"><strong>${gift.emoji} ${gift.name}</strong><small>${money(gift.coins)} كوين · لصاحب اللمّة</small></span>
+      <button type="button" class="lamma-cta is-small" data-act="send-gift:${gift.id}">ابعت</button>
+    </div>
+    <p class="lamma-hint">${icon('lock', 12)} الشحن بفلوس محتاج حساب دفع، مش متاح في النسخة المجانية. الهدايا بتتخصم من رصيدك الحقيقي.</p>
+  </div>`;
+}
+
+function chatList() {
+  const me = S.session.user.id;
+  const others = S.people.filter((p) => p.id !== me);
+  const threads = others.map((p) => {
+    const msgs = S.dms.filter((m) => (m.from_id === p.id && m.to_id === me) || (m.from_id === me && m.to_id === p.id));
+    return { p, msgs, last: msgs[msgs.length - 1] };
+  }).sort((a, b) => ((b.last ? b.last.created_at : '') > (a.last ? a.last.created_at : '') ? 1 : -1));
+  return `<div class="lamma-pad">
+    <header class="lamma-subhead"><button type="button" class="lamma-icon-btn" data-act="close-overlay" aria-label="رجوع">${icon('back', 20)}</button><h3 class="lamma-screen-title">الدردشة</h3></header>
+    <div class="lamma-search">${icon('search', 17)}<span>دوّر على حد في اللمّة</span></div>
+    ${threads.map((t) => `<button type="button" class="lamma-chat-row" data-act="open-chat:${t.p.id}">${avatar(t.p.name.slice(0, 1), 46)}<span class="lamma-chat-text"><strong>${esc(t.p.name)}</strong><span>${esc(t.last ? (t.last.from_id === me ? 'أنت: ' : '') + t.last.text : 'ابدأ الكلام')}</span></span><span class="lamma-chat-meta"><span>${t.last ? rel(t.last.created_at) : ''}</span></span></button>`).join('') || '<p class="lamma-empty">مفيش أعضاء تانيين لسه.</p>'}
+  </div>`;
+}
+
+function chatThread() {
+  const me = S.session.user.id;
+  const p = person(S.openChat);
+  const msgs = S.dms.filter((m) => (m.from_id === p.id && m.to_id === me) || (m.from_id === me && m.to_id === p.id));
+  return `<div class="lamma-thread">
+    <header class="lamma-thread-head"><button type="button" class="lamma-icon-btn" data-act="chat-back" aria-label="رجوع للقايمة">${icon('back', 20)}</button>${avatar(p.name.slice(0, 1), 36)}<div class="lamma-post-who"><strong>${esc(p.name)}</strong><span>عضو في لمّة</span></div></header>
+    <div class="lamma-thread-body" id="thread-body">
+      ${msgs.map((m) => `<div class="lamma-bubble${m.from_id === me ? ' is-mine' : ''}"><p>${esc(m.text)}</p><span>${rel(m.created_at)}</span></div>`).join('') || '<p class="lamma-empty">ابدأ الكلام مع ' + esc(p.name) + '</p>'}
+    </div>
+    <form class="lamma-thread-input" data-form="dm"><input name="text" placeholder="اكتب رسالة…" aria-label="رسالة" autocomplete="off"><button type="submit" class="lamma-send" aria-label="إرسال">${icon('send', 18, true)}</button></form>
+  </div>`;
 }
 
 function profileView() {
-  const name = state.profile.name || state.session.user.email.split('@')[0];
-  return `
-    <div class="pad">
-      <header class="topbar"><span class="brand">الملف</span></header>
-      <div class="profile-head">
-        <span class="avatar big">${esc(name.slice(0, 1))}</span>
-        <div><strong>${esc(name)}</strong><span dir="ltr">${esc(state.session.user.email)}</span></div>
-      </div>
-      <div class="stats">
-        <div><strong>${money(state.profile.coins)}</strong><span>كوين</span></div>
-        <div><strong>${state.feed.filter((post) => post.user_id === state.session.user.id).length}</strong><span>خاطرة</span></div>
-      </div>
-      <button class="ghost wide" id="signout">خروج</button>
-      <p class="hint">الحساب ده متسجل على Supabase Auth، والبيانات (الخواطر واللايكات والرسايل والرصيد) متخزنة في قاعدة بيانات المشروع.</p>
-    </div>`;
+  const me = S.session.user.id;
+  const mine = S.posts.filter((p) => p.user_id === me);
+  const myLikes = S.likes.size;
+  return `<div class="lamma-profile">
+    <div class="lamma-cover"><button type="button" class="lamma-cover-back" data-act="close-overlay" aria-label="رجوع">${icon('back', 20)}</button></div>
+    <div class="lamma-profile-head">${avatar(myInitial(), 72)}<div class="lamma-profile-id"><strong>${esc(myName())}</strong><span><bdi dir="ltr">${esc(handleOf(me))}</bdi> · القاهرة</span></div><button type="button" class="lamma-ghost-btn" data-act="edit-profile">تعديل</button></div>
+    <p class="lamma-bio">${esc((S.profile && S.profile.bio) || 'بلم الناس من كل المحافظات في ثانية. لايف كل ليلة على لمّة.')}</p>
+    <div class="lamma-stats">
+      <div><strong>${money(mine.length)}</strong><span>منشور</span></div>
+      <div><strong>${money(myLikes)}</strong><span>لايك</span></div>
+      <div><strong>${money(myCoins())}</strong><span>كوين</span></div>
+    </div>
+    <div class="lamma-profile-tabs"><button type="button" class="is-active">لمّاتي</button><button type="button">فيديوهات</button><button type="button">محفوظ</button></div>
+    <div class="lamma-grid">${(mine.length ? mine : S.posts).slice(0, 6).map((p) => `<div class="lamma-tile ${gradient(p.id)}">${p.kind === 'short' ? '<span class="lamma-tile-tag">شورت</span>' : ''}</div>`).join('')}</div>
+    <div class="lamma-settings">
+      <div class="lamma-setting"><span class="lamma-setting-icon">${icon('bell', 18)}</span><span class="lamma-setting-label">الإشعارات</span><span class="lamma-setting-value">اللايف والرسايل</span></div>
+      <div class="lamma-setting"><span class="lamma-setting-icon">${icon('lock', 18)}</span><span class="lamma-setting-label">الخصوصية</span><span class="lamma-setting-value">الأصدقاء</span></div>
+      <div class="lamma-setting"><span class="lamma-setting-icon">${icon('globe', 18)}</span><span class="lamma-setting-label">اللغة</span><span class="lamma-setting-value">العربية</span></div>
+      <div class="lamma-setting"><span class="lamma-setting-icon">${icon('user', 18)}</span><span class="lamma-setting-label">الإيميل</span><span class="lamma-setting-value"><bdi dir="ltr">${esc(S.session.user.email || '')}</bdi></span></div>
+      <button type="button" class="lamma-setting is-action" data-act="signout"><span class="lamma-setting-icon">${icon('back', 18)}</span><span class="lamma-setting-label">خروج</span><span class="lamma-setting-value"></span></button>
+    </div>
+  </div>`;
 }
 
-const TABS = [
-  { id: 'home', label: 'الرئيسية', icon: '⌂' },
-  { id: 'shorts', label: 'شورت', icon: '⚡' },
-  { id: 'video', label: 'فيديو', icon: '▷' },
-  { id: 'live', label: 'لايف', icon: '((•))' },
-  { id: 'gifts', label: 'الهدايا', icon: '✦' },
-  { id: 'profile', label: 'الملف', icon: '☺' },
-];
-
-function shell(content, likes) {
-  return `
-    <div class="phone">
-      <div class="screen" id="screen">${content}</div>
-      <nav class="tabbar">
-        ${TABS.map(
-          (tab) => `<button class="tab ${state.tab === tab.id ? 'is-active' : ''}" data-tab="${tab.id}">
-            <span class="tab-icon">${tab.icon}</span><span>${tab.label}</span>
-          </button>`
-        ).join('')}
-      </nav>
-      ${state.toast ? `<div class="toast">${esc(state.toast)}</div>` : ''}
+function authView() {
+  const up = S.authMode === 'up';
+  if (S.pendingEmail) {
+    return `<div class="lamma-auth">
+      <div class="lamma-auth-glow" aria-hidden="true"></div>
+      <span class="lamma-auth-mark">${icon('mail', 22)}</span>
+      <h3 class="lamma-auth-title">اتأكد من إيميلك</h3>
+      <p class="lamma-auth-sub">بعتنالك لينك تأكيد على <bdi dir="ltr">${esc(S.pendingEmail)}</bdi>. افتح اللينك وهترجع هنا مسجّل دخول على طول.</p>
+      ${S.authError ? `<p class="lamma-auth-error" role="alert">${esc(S.authError)}</p>` : ''}
+      <button type="button" class="lamma-cta lamma-auth-cta" data-act="auth-back">رجوع للدخول</button>
+      <div class="lamma-auth-links"><button type="button" data-act="resend">مفيش إيميل؟ ابعته تاني</button></div>
+      <p class="lamma-auth-note">${icon('lock', 12)} التحقق بالإيميل شغال على Supabase Auth — من غير كارت.</p>
     </div>`;
+  }
+  if (S.resetMode) {
+    return `<div class="lamma-auth">
+      <div class="lamma-auth-glow" aria-hidden="true"></div>
+      <span class="lamma-auth-mark">${icon('lock', 22)}</span>
+      <h3 class="lamma-auth-title">نسيت كلمة السر؟</h3>
+      <p class="lamma-auth-sub">اكتب إيميلك وهنبعتلك لينك تغيّر منه كلمة السر.</p>
+      <form data-form="reset">
+        <label class="lamma-field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email" required></label>
+        ${S.authError ? `<p class="lamma-auth-error" role="alert">${esc(S.authError)}</p>` : ''}
+        ${S.authNotice ? `<p class="lamma-auth-ok" role="status">${esc(S.authNotice)}</p>` : ''}
+        <button type="submit" class="lamma-cta lamma-auth-cta">ابعت اللينك</button>
+      </form>
+      <div class="lamma-auth-links"><button type="button" data-act="auth-back">رجوع للدخول</button></div>
+    </div>`;
+  }
+  return `<div class="lamma-auth">
+    <div class="lamma-auth-glow" aria-hidden="true"></div>
+    <span class="lamma-auth-mark">${icon('live', 22)}</span>
+    <h3 class="lamma-auth-title">${up ? 'اعمل حساب في اللمّة' : 'ادخل اللمّة'}</h3>
+    <p class="lamma-auth-sub">${up ? 'إيميل وكلمة سر، وبعدها تأكيد على إيميلك.' : 'بالإيميل وكلمة السر، والدخول محفوظ على جهازك.'}</p>
+    <form data-form="auth">
+      <label class="lamma-field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email" required></label>
+      <label class="lamma-field"><span>كلمة السر</span><input name="password" type="password" dir="ltr" placeholder="••••••••" autocomplete="${up ? 'new-password' : 'current-password'}" required></label>
+      ${S.authError ? `<p class="lamma-auth-error" role="alert">${esc(S.authError)}</p>` : ''}
+      ${S.authNotice ? `<p class="lamma-auth-ok" role="status">${esc(S.authNotice)}</p>` : ''}
+      <button type="submit" class="lamma-cta lamma-auth-cta" ${S.authBusy ? 'disabled' : ''}>${S.authBusy ? 'لحظة…' : up ? 'اعمل الحساب' : 'دخول'}</button>
+    </form>
+    <div class="lamma-auth-links">
+      <button type="button" data-act="auth-mode">${up ? 'عندك حساب؟ ادخل' : 'معندكش حساب؟ اعمل حساب'}</button>
+      <button type="button" data-act="forgot">نسيت كلمة السر؟</button>
+    </div>
+    <p class="lamma-auth-note">${icon('lock', 12)} الدخول بيتم بـ Supabase Auth — إيميل وكلمة سر، من غير كارت.</p>
+  </div>`;
+}
+
+function commentsSheet() {
+  const p = S.posts.find((x) => String(x.id) === String(S.commentsFor));
+  if (!p) return '';
+  const list = S.comments[p.id] || [];
+  return `<div class="lamma-overlay" data-act="close-overlay">
+    <div class="lamma-sheet" data-stop="1">
+      <div class="lamma-sheet-head"><strong>التعليقات (${list.length})</strong><button type="button" class="lamma-icon-btn" data-act="close-overlay" aria-label="قفل">${icon('close', 18)}</button></div>
+      <div class="lamma-sheet-body">${list.map((c) => `<div class="lamma-comment"><strong>${esc(person(c.user_id).name)}</strong><p>${esc(c.text)}</p></div>`).join('') || '<p class="lamma-empty">مفيش تعليقات، كن أول واحد.</p>'}</div>
+      <form class="lamma-thread-input" data-form="comment"><input name="text" placeholder="اكتب تعليق…" required autocomplete="off"><button type="submit" class="lamma-send">${icon('send', 18, true)}</button></form>
+    </div>
+  </div>`;
 }
 
 function render() {
-  const root = document.getElementById('app');
-  if (!state.session) {
-    root.innerHTML = `<div class="phone"><div class="screen">${authView()}</div></div>`;
-    return;
-  }
-  if (!state.profile) {
-    root.innerHTML = '<div class="splash"><span class="splash-mark">((•))</span><span class="splash-name">لمّة</span></div>';
-    return;
-  }
-  const likes = state.likes || [];
+  const app = $('#app');
+  if (!S.session) { app.innerHTML = `<div class="lamma-phone">${authView()}</div>`; return; }
+  if (S.loading) { app.innerHTML = `<div class="lamma-phone"><div class="lamma-splash"><span class="lamma-auth-mark">${icon('live', 22)}</span><strong>لمّة</strong></div></div>`; return; }
   let content = '';
-  if (state.tab === 'home') content = homeView(likes);
-  else if (state.tab === 'shorts') content = shortsView(likes, 'short');
-  else if (state.tab === 'video') content = shortsView(likes, 'video');
-  else if (state.tab === 'live') content = liveView();
-  else if (state.tab === 'gifts') content = giftsView();
-  else content = profileView();
-  root.innerHTML = shell(content, likes);
-  if (state.tab === 'live') {
-    const room = document.getElementById('room');
-    if (room) room.scrollTop = room.scrollHeight;
-  }
+  if (S.tab === 'home') content = homeView();
+  else if (S.tab === 'shorts') content = shortsView();
+  else if (S.tab === 'video') content = videoView();
+  else if (S.tab === 'thoughts') content = thoughtsView();
+  else if (S.tab === 'live') content = liveView();
+  else if (S.tab === 'gifts') content = giftsView();
+  let overlay = '';
+  if (S.overlay === 'chat') overlay = S.openChat ? chatThread() : chatList();
+  if (S.overlay === 'profile') overlay = profileView();
+  if (S.commentsFor) overlay = commentsSheet();
+  app.innerHTML = `<div class="lamma-phone">
+    ${S.toast && S.tab !== 'live' ? `<div class="lamma-toast lamma-toast-top">${esc(S.toast)}</div>` : ''}
+    <div class="lamma-screen" id="screen">${overlay || content}</div>
+    <nav class="lamma-tabbar">${TABBAR.map((t) => `<button type="button" class="lamma-tab${S.tab === t.id && !overlay ? ' is-active' : ''}" data-act="tab:${t.id}">${icon(t.icon, 21, S.tab === t.id)}<span>${t.label}</span></button>`).join('')}</nav>
+  </div>`;
+  const th = document.getElementById('thread-body'); if (th) th.scrollTop = th.scrollHeight;
 }
 
-/* ------------------------------ data ------------------------------ */
-
-async function refreshFeed() {
-  const [feed, shorts, videos, likes, people] = await Promise.all([
-    db.posts('thought'),
-    db.posts('short'),
-    db.posts('video'),
-    db.likes(),
-    db.people(),
-  ]);
-  state.people = Object.fromEntries((people || []).map((person) => [person.id, person.name || 'حد في اللمة']));
-  state.feed = feed || [];
-  state.shorts = shorts || [];
-  state.videos = videos || [];
-  state.likes = likes || [];
+/* ---------------- actions ---------------- */
+async function toggleLike(id) {
+  const me = S.session.user.id;
+  const key = id + ':' + me;
+  const has = S.likes.has(key);
+  if (has) { S.likes.delete(key); render(); await call('/rest/v1/likes?post_id=eq.' + id + '&user_id=eq.' + me, { method: 'DELETE' }); }
+  else { S.likes.add(key); render(); await call('/rest/v1/likes', { method: 'POST', body: { post_id: Number(id), user_id: me }, prefer: 'return=minimal' }); }
 }
 
-async function refreshProfile() {
-  state.profile = await db.profile();
+async function publish(kind, text, link) {
+  const me = S.session.user.id;
+  const body = { user_id: me, kind, text };
+  if (link) body.link = link;
+  const row = await call('/rest/v1/posts', { method: 'POST', body, prefer: 'return=representation' });
+  S.posts.unshift((Array.isArray(row) ? row[0] : row) || { id: Date.now(), user_id: me, kind, text, link, created_at: new Date().toISOString() });
+  toast('اتنشر ✓'); render();
 }
 
-async function refreshMessages() {
-  state.messages = (await db.messages('general')) || [];
+async function sendLive(text) {
+  const me = S.session.user.id;
+  await call('/rest/v1/messages', { method: 'POST', body: { room: 'general', user_id: me, text }, prefer: 'return=minimal' });
+  S.live.push({ id: Date.now(), user_id: me, text, created_at: new Date().toISOString() });
+  render();
 }
 
-/* ------------------------------ actions ------------------------------ */
+async function sendDm(text) {
+  const me = S.session.user.id;
+  await call('/rest/v1/dm_messages', { method: 'POST', body: { from_id: me, to_id: S.openChat, text }, prefer: 'return=minimal' });
+  S.dms.push({ id: Date.now(), from_id: me, to_id: S.openChat, text, created_at: new Date().toISOString() });
+  render();
+}
 
-async function boot() {
-  const session = loadSession();
-  if (!session) {
-    render();
-    return;
-  }
-  state.session = session;
+async function sendGift(giftId) {
+  const g = GIFT_LIST.find((x) => x.id === giftId);
+  if (!g) return;
+  if (myCoins() < g.coins) { S.notice = 'رصيدك مش كفاية، اشحن كوينز الأول'; S.giftSheet = false; render(); return; }
   try {
-    const user = await auth.user();
-    state.session.user = { id: user.id, email: user.email };
-    await refreshProfile();
-    await refreshFeed();
-    render();
-    setInterval(() => {
-      if (state.session && state.tab === 'home') refreshFeed().then(render).catch(() => {});
-    }, 15000);
-    setInterval(() => {
-      if (state.session && state.tab === 'live') refreshMessages().then(render).catch(() => {});
-    }, 2500);
-  } catch (error) {
-    saveSession(null);
-    state.profile = null;
-    render();
-  }
+    const res = await call('/rest/v1/rpc/send_gift', { method: 'POST', body: { p_gift: g.name, p_coins: g.coins, p_to: S.session.user.id } });
+    S.profile.coins = typeof res === 'number' ? res : myCoins() - g.coins;
+    S.notice = 'اتبعت ' + g.emoji + ' ' + g.name;
+    S.giftSheet = false; toast('اتبعت ' + g.name);
+  } catch (e) { S.notice = 'مش قادر أبعت الهدية: ' + e.message; render(); }
 }
 
-async function handleAuth(form) {
+async function addComment(text) {
+  const me = S.session.user.id;
+  const postId = Number(S.commentsFor);
+  const row = await call('/rest/v1/comments', { method: 'POST', body: { post_id: postId, user_id: me, text }, prefer: 'return=representation' });
+  (S.comments[postId] = S.comments[postId] || []).push((Array.isArray(row) ? row[0] : row) || { id: Date.now(), post_id: postId, user_id: me, text, created_at: new Date().toISOString() });
+  render();
+}
+
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+  const [name, arg] = act.split(':');
+  try {
+    if (name === 'tab') { S.tab = arg; S.overlay = null; S.openChat = null; S.commentsFor = null; render(); }
+    else if (name === 'open-chat') { S.overlay = 'chat'; S.openChat = arg || null; render(); }
+    else if (name === 'open-profile') { S.overlay = 'profile'; render(); }
+    else if (name === 'close-overlay') { S.overlay = null; S.commentsFor = null; render(); }
+    else if (name === 'chat-back') { S.openChat = null; render(); }
+    else if (name === 'like') await toggleLike(arg);
+    else if (name === 'comments') { S.commentsFor = arg; render(); }
+    else if (name === 'share') { S.toast = 'اللينك اتنسخ'; render(); }
+    else if (name === 'short-next') { S.shortIndex++; render(); }
+    else if (name === 'video-toggle') { S.playing = !S.playing; render(); }
+    else if (name === 'pick-gift') { S.selectedGift = arg; S.notice = ''; render(); }
+    else if (name === 'send-gift') { await sendGift(arg); }
+    else if (name === 'gift-sheet') { S.giftSheet = !S.giftSheet; render(); }
+    else if (name === 'charge') { S.notice = 'الشحن بفلوس محتاج حساب دفع — مش متاح في النسخة المجانية.'; render(); }
+    else if (name === 'signout') { await call('/auth/v1/logout', { method: 'POST' }).catch(() => { }); saveSession(null); S.overlay = null; S.profile = null; render(); }
+    else if (name === 'auth-mode') { S.authMode = S.authMode === 'in' ? 'up' : 'in'; S.authError = ''; S.authNotice = ''; render(); }
+    else if (name === 'auth-back') { S.pendingEmail = ''; S.resetMode = false; S.authError = ''; S.authNotice = ''; render(); }
+    else if (name === 'forgot') { S.resetMode = true; S.authError = ''; S.authNotice = ''; render(); }
+    else if (name === 'resend') { S.authError = ''; try { await auth('/resend', { type: 'signup', email: S.pendingEmail }); S.authNotice = 'اتبعته تاني'; } catch (e) { S.authError = e.message; } render(); }
+    else if (name === 'search') { toast('البحث جاي في التحديث الجاي'); }
+    else if (name === 'story' || name === 'story-new') { toast('الستوري جاي قريب'); }
+    else if (name === 'post-menu') { toast('الخيارات جاية قريب'); }
+    else if (name === 'edit-profile') { toast('التعديل جاي قريب'); }
+  } catch (e) { toast(e.message); }
+});
+
+document.addEventListener('submit', async (ev) => {
+  const form = ev.target.closest('[data-form]');
+  if (!form) return;
+  ev.preventDefault();
+  const kind = form.getAttribute('data-form');
   const data = new FormData(form);
-  const email = String(data.get('email') || '').trim();
-  const password = String(data.get('password') || '');
-  const name = String(data.get('name') || '').trim();
-  const errorBox = document.getElementById('auth-error');
-  const button = form.querySelector('button[type=submit]');
-  button.disabled = true;
-  button.textContent = 'لحظة…';
   try {
-    const result =
-      state.authMode === 'up' ? await auth.signUp(email, password, name || email.split('@')[0]) : await auth.signIn(email, password);
-    const session = result.session || result;
-    if (!session || !session.access_token) throw new Error('الحساب اتعمل، بس محتاج تأكيد الإيميل. جرب تدخل تاني.');
-    session.user = { id: session.user.id, email: session.user.email };
-    saveSession(session);
-    await refreshProfile();
-    await refreshFeed();
-    state.tab = 'home';
-    render();
-    toast('أهلاً بيك في لمّة');
-  } catch (error) {
-    if (errorBox) errorBox.textContent = error.message;
-    button.disabled = false;
-    button.textContent = state.authMode === 'up' ? 'اعمل الحساب' : 'دخول';
-  }
-}
-
-async function handlePost(form) {
-  const text = String(new FormData(form).get('text') || '').trim();
-  if (!text) return;
-  await db.createPost(text, 'thought', null);
-  await refreshFeed();
-  render();
-  toast('الخاطرة اتنشرت');
-}
-
-async function handleClip(form, kind) {
-  const data = new FormData(form);
-  const text = String(data.get('text') || '').trim();
-  const link = String(data.get('link') || '').trim();
-  if (!text || !link) return;
-  await db.createPost(text, kind, link);
-  await refreshFeed();
-  render();
-  toast('اتنشر');
-}
-
-async function handleLike(postId) {
-  const likes = state.likes || [];
-  const liked = likes.some((like) => like.post_id === postId && like.user_id === state.session.user.id);
-  if (liked) await db.unlike(postId);
-  else await db.like(postId);
-  await refreshFeed();
-  render();
-}
-
-async function handleMessage(form) {
-  const text = String(new FormData(form).get('text') || '').trim();
-  if (!text) return;
-  await db.sendMessage('general', text);
-  await refreshMessages();
-  render();
-}
-
-async function handleGift(giftId) {
-  const gift = GIFT_LIST.find((item) => item.id === giftId);
-  if (!gift) return;
-  if (state.profile.coins < gift.coins) {
-    toast('الرصيد مش كفاية');
-    return;
-  }
-  try {
-    const left = await db.sendGift(gift.id, gift.coins, null);
-    state.profile.coins = typeof left === 'number' ? left : state.profile.coins - gift.coins;
-    render();
-    toast(`اتبعت ${gift.emoji} ${gift.name}`);
-  } catch (error) {
-    toast(error.message);
-  }
-}
-
-/* ------------------------------ events ------------------------------ */
-
-document.addEventListener('click', async (event) => {
-  const tabButton = event.target.closest('[data-tab]');
-  if (tabButton) {
-    state.tab = tabButton.dataset.tab;
-    render();
-    if (state.tab === 'live') refreshMessages().then(render).catch(() => {});
-    if (state.tab === 'home' || state.tab === 'shorts' || state.tab === 'video') refreshFeed().then(render).catch(() => {});
-    return;
-  }
-  const modeButton = event.target.closest('[data-auth-mode]');
-  if (modeButton) {
-    state.authMode = modeButton.dataset.authMode;
-    render();
-    return;
-  }
-  const likeButton = event.target.closest('[data-like]');
-  if (likeButton) {
-    await handleLike(Number(likeButton.dataset.like));
-    return;
-  }
-  const giftButton = event.target.closest('[data-gift]');
-  if (giftButton) {
-    await handleGift(giftButton.dataset.gift);
-    return;
-  }
-  if (event.target.closest('#signout')) {
-    saveSession(null);
-    state.profile = null;
-    state.tab = 'home';
-    render();
-    return;
+    if (kind === 'auth') {
+      const email = String(data.get('email') || '').trim().toLowerCase();
+      const password = String(data.get('password') || '');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { S.authError = 'اكتب إيميل صحيح'; render(); return; }
+      if (password.length < 6) { S.authError = 'كلمة السر 6 حروف على الأقل'; render(); return; }
+      S.authBusy = true; S.authError = ''; S.authNotice = ''; render();
+      if (S.authMode === 'up') {
+        const r = await signUp(email, password);
+        if (r === 'verify') { S.pendingEmail = email; S.authBusy = false; render(); return; }
+      } else {
+        await signIn(email, password);
+      }
+      S.authBusy = false;
+    } else if (kind === 'reset') {
+      const email = String(data.get('email') || '').trim();
+      await resetPassword(email);
+      S.authNotice = 'بعتنالك لينك على إيميلك'; render();
+    } else if (kind === 'post') {
+      const text = String(data.get('text') || '').trim();
+      const link = String(data.get('link') || '').trim();
+      if (!text) return;
+      await publish(form.getAttribute('data-kind') || 'thought', text, link);
+      form.reset();
+    } else if (kind === 'live') {
+      const text = String(data.get('text') || '').trim(); if (!text) return;
+      form.reset(); await sendLive(text);
+    } else if (kind === 'dm') {
+      const text = String(data.get('text') || '').trim(); if (!text) return;
+      form.reset(); await sendDm(text);
+    } else if (kind === 'comment') {
+      const text = String(data.get('text') || '').trim(); if (!text) return;
+      form.reset(); await addComment(text);
+    }
+  } catch (e) {
+    S.authBusy = false;
+    if (kind === 'auth' || kind === 'reset') { S.authError = e.message; render(); }
+    else toast(e.message);
   }
 });
 
-document.addEventListener('submit', async (event) => {
-  const form = event.target;
-  if (form.id === 'auth-form') {
-    event.preventDefault();
-    await handleAuth(form);
-  } else if (form.id === 'post-form') {
-    event.preventDefault();
-    await handlePost(form);
-  } else if (form.id === 'clip-form') {
-    event.preventDefault();
-    await handleClip(form, form.dataset.kind);
-  } else if (form.id === 'msg-form') {
-    event.preventDefault();
-    await handleMessage(form);
+/* ---------------- session bootstrap ---------------- */
+async function start() {
+  // email confirmation / recovery links land here with tokens in the hash
+  if (location.hash && location.hash.includes('access_token')) {
+    const h = new URLSearchParams(location.hash.slice(1));
+    const access_token = h.get('access_token');
+    const refresh_token = h.get('refresh_token');
+    if (access_token) {
+      const payload = JSON.parse(atob(access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      saveSession({ access_token, refresh_token, user: { id: payload.sub, email: payload.email } });
+      history.replaceState(null, '', location.pathname + location.search);
+      S.authNotice = 'إيميلك اتأكد ✓';
+      await boot(); return;
+    }
   }
-});
+  const raw = localStorage.getItem(STORE);
+  if (raw) {
+    try {
+      S.session = JSON.parse(raw);
+      const ok = await refreshSession();
+      if (!ok) { saveSession(null); }
+    } catch (e) { saveSession(null); }
+  }
+  if (S.session) await boot(); else render();
+}
+start();
 
-boot();
-
-</script>
-</body>
-</html>
+</script></body></html>
