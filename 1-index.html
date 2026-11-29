@@ -2,35 +2,846 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#140823">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="لمّة — تطبيق سوشيال عربي: لايف وشورت وفيديو وخواطر وهدايا.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لمّة</title>
-<link rel="stylesheet" href="app.css">
+<meta name="description" content="لمّة — تطبيق سوشيال عربي: خواطر، شورت، لايف، هدايا، ودردشة.">
+<meta name="theme-color" content="#140823">
 <style>
-  html, body { margin: 0; min-height: 100%; background: #140823; }
-  body {
-    min-height: 100dvh;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(120% 80% at 50% 0%, #2a0f3d 0%, #140823 55%);
+:root {
+  --bg: #140823;
+  --bg-2: #1b0b2c;
+  --card: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --pink: #ff2d78;
+  --purple: #a855f7;
+  --gold: #ffd86b;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(120% 70% at 20% 0%, #2a0f3f 0%, #140823 55%, #0e0618 100%);
+  color: var(--text);
+  font-family: "SF Arabic", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app { min-height: 100dvh; display: grid; place-items: center; padding: 0; }
+
+.phone {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1b0b2c 0%, #150a24 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .app { padding: 24px; }
+  .phone {
+    height: min(880px, calc(100dvh - 48px));
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
   }
-  #root { width: 100%; }
-  .lamma-stage { min-height: 100dvh; align-items: center; padding: 0; }
-  @media (min-width: 552px) {
-    .lamma-stage { padding: 16px 0; }
-    .lamma-phone { max-height: calc(100dvh - 32px); }
-  }
-  @media (max-width: 551px) {
-    .lamma-stage { height: 100dvh; }
-    .lamma-phone { width: 100%; height: 100dvh; aspect-ratio: auto; border: 0; border-radius: 0; }
-  }
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(90% 40% at 80% 0%, rgba(214, 60, 255, 0.22) 0%, rgba(214, 60, 255, 0) 60%),
+    radial-gradient(80% 40% at 0% 20%, rgba(255, 45, 120, 0.16) 0%, rgba(255, 45, 120, 0) 60%);
+}
+
+.screen::-webkit-scrollbar { width: 0; }
+
+.pad { padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- splash ---------- */
+
+.splash { min-height: 100dvh; display: grid; place-content: center; gap: 12px; justify-items: center; }
+.splash-mark { font-size: 30px; color: var(--pink); letter-spacing: 2px; }
+.splash-name { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+
+/* ---------- auth ---------- */
+
+.auth {
+  position: relative;
+  min-height: 100%;
+  padding: 40px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(90% 50% at 20% 0%, rgba(255, 45, 120, 0.3) 0%, rgba(255, 45, 120, 0) 62%),
+    radial-gradient(90% 55% at 100% 30%, rgba(168, 85, 247, 0.34) 0%, rgba(168, 85, 247, 0) 60%);
+}
+.auth-glow {
+  position: absolute; inset-inline-start: -50px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26), rgba(56, 189, 248, 0) 70%);
+  pointer-events: none;
+}
+.auth-mark {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff;
+  font-size: 13px; font-weight: 800; box-shadow: 0 14px 30px rgba(255, 45, 120, 0.35);
+}
+.auth h1 { margin: 20px 0 6px; font-size: 25px; }
+.muted { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+
+form label { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+input, textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  resize: none;
+}
+input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.34); font-weight: 500; }
+input:focus, textarea:focus { outline: none; border-color: rgba(255, 95, 162, 0.75); background: rgba(255, 255, 255, 0.09); }
+
+.primary {
+  appearance: none; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, #ffffff, #f6e9ff);
+  color: #2a0f3f; font-family: inherit; font-size: 14.5px; font-weight: 800;
+  padding: 14px; border-radius: 14px; width: 100%;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.primary:active { transform: scale(0.98); }
+.primary:disabled { opacity: 0.6; }
+.primary.small { width: auto; padding: 10px 18px; font-size: 12.5px; border-radius: 12px; }
+
+.error { min-height: 16px; margin: 0 0 6px; color: #ff9fc0; font-size: 11.5px; font-weight: 600; }
+.auth-links { display: flex; justify-content: space-between; margin-top: 14px; }
+.link { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; color: #ff9fc4; font-family: inherit; font-size: 12px; font-weight: 700; }
+
+/* ---------- topbar ---------- */
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0 2px; }
+.brand { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; }
+.coins {
+  appearance: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 12.5px; color: var(--gold);
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 216, 107, 0.3);
+  padding: 6px 11px; border-radius: 999px;
+}
+.pill { font-size: 11px; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, 0.07); padding: 5px 10px; border-radius: 999px; }
+.live-pill { color: #ffd0e0; background: rgba(255, 45, 85, 0.22); display: inline-flex; align-items: center; gap: 6px; }
+.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: #ff2d55; display: inline-block; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- composer ---------- */
+
+.composer {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px;
+}
+.composer.row { flex-direction: row; align-items: center; }
+.composer textarea { background: transparent; border: 0; padding: 2px; font-size: 13.5px; }
+.composer input { background: rgba(255, 255, 255, 0.05); }
+.composer .primary { align-self: flex-end; }
+
+/* ---------- feed ---------- */
+
+.feed { display: flex; flex-direction: column; gap: 12px; }
+.post {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+}
+.post header { display: flex; align-items: center; gap: 9px; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #7c3aed, #db2777); font-weight: 800; font-size: 14px; flex: 0 0 auto;
+}
+.avatar.big { width: 64px; height: 64px; font-size: 24px; }
+.who { display: flex; flex-direction: column; gap: 2px; }
+.who strong { font-size: 13px; }
+.who span { font-size: 10.5px; color: var(--muted); }
+.post-text { margin: 0; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.post-link {
+  display: inline-block; font-size: 11.5px; color: #bda4ff; text-decoration: none;
+  background: rgba(168, 85, 247, 0.16); border-radius: 10px; padding: 7px 10px; direction: ltr; text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.post footer { display: flex; gap: 8px; }
+.action {
+  appearance: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700;
+  color: var(--muted); background: rgba(255, 255, 255, 0.06); border: 0;
+  padding: 6px 12px; border-radius: 999px;
+}
+.action.is-on { color: #ff5fa2; background: rgba(255, 45, 120, 0.16); }
+
+.empty { color: var(--muted); font-size: 12.5px; text-align: center; padding: 26px 0; }
+.hint { margin: 0; color: rgba(255, 255, 255, 0.42); font-size: 10.5px; line-height: 1.7; }
+.section { margin: 6px 0 0; font-size: 14px; font-weight: 800; }
+
+/* ---------- live ---------- */
+
+.live { min-height: 100%; }
+.room {
+  display: flex; flex-direction: column; gap: 8px;
+  min-height: 220px; max-height: 46vh; overflow-y: auto;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px;
+}
+.room::-webkit-scrollbar { width: 0; }
+.bubble {
+  align-self: flex-start; max-width: 86%;
+  background: rgba(255, 255, 255, 0.08); border-radius: 14px 14px 14px 4px;
+  padding: 8px 11px; display: flex; flex-direction: column; gap: 3px;
+}
+.bubble.mine { align-self: flex-end; background: linear-gradient(135deg, rgba(255, 45, 120, 0.32), rgba(168, 85, 247, 0.32)); border-radius: 14px 14px 4px 14px; }
+.bubble strong { font-size: 10.5px; color: #ffc7dc; }
+.bubble span { font-size: 13px; line-height: 1.6; }
+
+.gift-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gift {
+  appearance: none; cursor: pointer; font-family: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  color: var(--text); padding: 9px 0; font-size: 17px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.gift span { font-size: 9.5px; color: var(--gold); font-weight: 700; }
+
+/* ---------- gifts ---------- */
+
+.balance {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px; border-radius: var(--radius);
+  background: linear-gradient(135deg, #ff2d78, #a855f7);
+  box-shadow: 0 16px 32px rgba(168, 85, 247, 0.28);
+}
+.balance span { font-size: 12px; opacity: 0.9; }
+.balance strong { font-size: 20px; }
+
+.gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gift-card {
+  appearance: none; cursor: pointer; font-family: inherit; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.gift-card:active { transform: scale(0.97); border-color: rgba(255, 95, 162, 0.8); }
+.gift-emoji { font-size: 22px; }
+.gift-name { font-size: 10.5px; }
+.gift-price { font-size: 10px; font-weight: 800; color: var(--gold); }
+
+/* ---------- profile ---------- */
+
+.profile-head { display: flex; align-items: center; gap: 13px; }
+.profile-head div { display: flex; flex-direction: column; gap: 3px; }
+.profile-head strong { font-size: 17px; }
+.profile-head span { font-size: 11.5px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px; text-align: center; }
+.stats strong { display: block; font-size: 17px; }
+.stats span { font-size: 10.5px; color: var(--muted); }
+.ghost {
+  appearance: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700;
+  color: #ff9fc4; background: rgba(255, 45, 120, 0.12); border: 1px solid rgba(255, 45, 120, 0.3);
+  padding: 12px; border-radius: 13px;
+}
+.ghost.wide { width: 100%; }
+
+/* ---------- tabbar ---------- */
+
+.tabbar {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(18, 8, 30, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+}
+.tab {
+  appearance: none; background: none; border: 0; cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: rgba(255, 255, 255, 0.52); font-size: 9.5px; font-weight: 600; padding: 4px 0;
+}
+.tab-icon { font-size: 15px; line-height: 1; }
+.tab.is-active { color: #ff5fa2; }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: absolute; inset-inline: 0; bottom: 76px; margin-inline: auto;
+  width: fit-content; max-width: 80%;
+  background: rgba(20, 8, 35, 0.92); border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffd0e4; font-size: 11.5px; font-weight: 700;
+  padding: 8px 14px; border-radius: 999px;
+  animation: rise 0.18s ease;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
 </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script src="app.js"></script>
+<div id="app" class="app">
+  <div class="splash"><span class="splash-mark">((•))</span><span class="splash-name">لمّة</span></div>
+</div>
+<script>
+/* لمّة — real app on Supabase (email auth, posts, likes, live text room, gifts) */
+'use strict';
+
+const SUPABASE_URL = 'https://hueypdibzfntjezpvrjh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_AWNogHzfNeMVC0iquZRT3w_7FjXc5J2';
+const STORE = 'lamma.session.v1';
+
+const GIFT_LIST = [
+  { id: 'rose', emoji: '✿', name: 'وردة', coins: 10 },
+  { id: 'heart', emoji: '♥', name: 'قلب', coins: 50 },
+  { id: 'star', emoji: '★', name: 'نجمة', coins: 90 },
+  { id: 'crown', emoji: '♛', name: 'تاج', coins: 199 },
+  { id: 'bear', emoji: '☻', name: 'دبدوب', coins: 499 },
+  { id: 'gift', emoji: '✦', name: 'علبة هدايا', coins: 999 },
+];
+
+const state = {
+  session: null,
+  profile: null,
+  tab: 'home',
+  feed: [],
+  shorts: [],
+  videos: [],
+  messages: [],
+  busy: false,
+  toast: '',
+  authMode: 'in',
+};
+
+/* ------------------------------ storage ------------------------------ */
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.access_token) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(session) {
+  state.session = session;
+  if (session) localStorage.setItem(STORE, JSON.stringify(session));
+  else localStorage.removeItem(STORE);
+}
+
+/* ------------------------------ api ------------------------------ */
+
+async function api(path, options = {}) {
+  const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (state.session?.access_token) headers.Authorization = `Bearer ${state.session.access_token}`;
+  const response = await fetch(`${SUPABASE_URL}${path}`, { ...options, headers });
+  const text = await response.text();
+  let body = null;
+  try {
+    body = text ? JSON.parse(text) : null;
+  } catch {
+    body = text;
+  }
+  if (!response.ok) {
+    const message = (body && (body.msg || body.message || body.error_description || body.error)) || `خطأ ${response.status}`;
+    throw new Error(translateError(message));
+  }
+  return body;
+}
+
+function translateError(message) {
+  const text = String(message);
+  if (/Invalid login credentials/i.test(text)) return 'الإيميل أو كلمة السر غلط';
+  if (/User already registered/i.test(text)) return 'الإيميل ده معمول بيه حساب قبل كده، ادخل بدل ما تعمل حساب';
+  if (/Password should be at least/i.test(text)) return 'كلمة السر لازم 6 حروف على الأقل';
+  if (/Unable to validate email/i.test(text)) return 'اكتب إيميل صحيح';
+  if (/not enough coins/i.test(text)) return 'الرصيد مش كفاية';
+  if (/rate limit|too many/i.test(text)) return 'حاول تاني بعد شوية';
+  return text;
+}
+
+const auth = {
+  signUp: (email, password, name) =>
+    api('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password, data: { name } }) }),
+  signIn: (email, password) =>
+    api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  user: () => api('/auth/v1/user'),
+};
+
+const db = {
+  profile: () => api(`/rest/v1/profiles?id=eq.${state.session.user.id}&select=*`).then((rows) => rows[0]),
+  people: () => api('/rest/v1/profiles?select=id,name'),
+  posts: (kind) =>
+    api(`/rest/v1/posts?kind=eq.${kind}&select=id,user_id,text,link,created_at&order=created_at.desc&limit=50`),
+  likes: () => api('/rest/v1/likes?select=post_id,user_id'),
+  createPost: (text, kind, link) =>
+    api('/rest/v1/posts', {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ user_id: state.session.user.id, text, kind, link: link || null }),
+    }),
+  like: (postId) =>
+    api('/rest/v1/likes', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ post_id: postId, user_id: state.session.user.id }),
+    }),
+  unlike: (postId) => api(`/rest/v1/likes?post_id=eq.${postId}&user_id=eq.${state.session.user.id}`, { method: 'DELETE' }),
+  messages: (room) =>
+    api(`/rest/v1/messages?room=eq.${room}&select=id,user_id,text,created_at&order=created_at.desc&limit=60`),
+  sendMessage: (room, text) =>
+    api('/rest/v1/messages', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ user_id: state.session.user.id, room, text }),
+    }),
+  sendGift: (giftId, coins, to) =>
+    api('/rest/v1/rpc/send_gift', { method: 'POST', body: JSON.stringify({ p_gift: giftId, p_coins: coins, p_to: to || null }) }),
+};
+
+/* ------------------------------ helpers ------------------------------ */
+
+const el = (html) => {
+  const template = document.createElement('template');
+  template.innerHTML = html.trim();
+  return template.content.firstElementChild;
+};
+
+const esc = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+const money = (n) => Number(n || 0).toLocaleString('en-US');
+
+function timeAgo(iso) {
+  const diff = Math.max(0, Date.now() - new Date(iso).getTime()) / 1000;
+  if (diff < 60) return 'دلوقتي';
+  if (diff < 3600) return `من ${Math.floor(diff / 60)} دقيقة`;
+  if (diff < 86400) return `من ${Math.floor(diff / 3600)} ساعة`;
+  return `من ${Math.floor(diff / 86400)} يوم`;
+}
+
+function toast(text) {
+  state.toast = text;
+  render();
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => {
+    state.toast = '';
+    render();
+  }, 2600);
+}
+
+/* ------------------------------ views ------------------------------ */
+
+function authView() {
+  const isUp = state.authMode === 'up';
+  return `
+    <div class="auth">
+      <div class="auth-glow"></div>
+      <span class="auth-mark">((•))</span>
+      <h1>${isUp ? 'اعمل حساب في لمّة' : 'ادخل اللمّة'}</h1>
+      <p class="muted">بالإيميل وكلمة السر، والدخول محفوظ على الجهاز.</p>
+      <form id="auth-form" autocomplete="on">
+        ${isUp ? '<label>الاسم<input name="name" type="text" placeholder="اسمك" required></label>' : ''}
+        <label>البريد الإلكتروني<input name="email" type="email" dir="ltr" placeholder="you@example.com" required></label>
+        <label>كلمة السر<input name="password" type="password" dir="ltr" placeholder="••••••••" minlength="6" required></label>
+        <p class="error" id="auth-error"></p>
+        <button class="primary" type="submit">${isUp ? 'اعمل الحساب' : 'دخول'}</button>
+      </form>
+      <div class="auth-links">
+        <button class="link" data-auth-mode="${isUp ? 'in' : 'up'}">${isUp ? 'عندك حساب؟ ادخل' : 'معندكش حساب؟ اعمل حساب'}</button>
+      </div>
+    </div>`;
+}
+
+function postCard(post, likes, mine) {
+  const likeCount = likes.filter((like) => like.post_id === post.id).length;
+  const liked = likes.some((like) => like.post_id === post.id && like.user_id === state.session.user.id);
+  const author = (state.people && state.people[post.user_id]) || 'حد في اللمة';
+  return `
+    <article class="post" data-post="${post.id}">
+      <header>
+        <span class="avatar">${esc(author.slice(0, 1))}</span>
+        <div class="who"><strong>${esc(author)}</strong><span>${timeAgo(post.created_at)}${mine ? ' · أنت' : ''}</span></div>
+      </header>
+      <p class="post-text">${esc(post.text)}</p>
+      ${post.link ? `<a class="post-link" href="${esc(post.link)}" target="_blank" rel="noreferrer noopener">${esc(post.link.replace(/^https?:\/\//, ''))}</a>` : ''}
+      <footer>
+        <button class="action ${liked ? 'is-on' : ''}" data-like="${post.id}">${liked ? '♥' : '♡'} ${money(likeCount)}</button>
+      </footer>
+    </article>`;
+}
+
+function homeView(likes) {
+  return `
+    <div class="pad">
+      <header class="topbar">
+        <span class="brand">لمّة</span>
+        <button class="coins" data-tab="gifts">${money(state.profile.coins)} كوين</button>
+      </header>
+      <form id="post-form" class="composer">
+        <textarea name="text" rows="2" maxlength="600" placeholder="اكتب خاطرة…" required></textarea>
+        <button class="primary small" type="submit">انشر</button>
+      </form>
+      <div class="feed">
+        ${
+          state.feed.length
+            ? state.feed.map((post) => postCard(post, likes, post.user_id === state.session.user.id)).join('')
+            : '<p class="empty">مفيش خواطر لسه. اكتب أول واحدة فوق.</p>'
+        }
+      </div>
+    </div>`;
+}
+
+function shortsView(likes, kind) {
+  const list = kind === 'short' ? state.shorts : state.videos;
+  const label = kind === 'short' ? 'شورت' : 'فيديو';
+  return `
+    <div class="pad">
+      <header class="topbar"><span class="brand">${label}</span><span class="pill">روابط ${label === 'شورت' ? 'قصيرة' : 'فيديو'}</span></header>
+      <form id="clip-form" class="composer" data-kind="${kind}">
+        <textarea name="text" rows="1" maxlength="200" placeholder="اكتب وصف ${label}…" required></textarea>
+        <input name="link" type="url" dir="ltr" placeholder="https://youtu.be/…" required>
+        <button class="primary small" type="submit">انشر</button>
+      </form>
+      <p class="hint">الفيديو هنا بيتحفظ كرابط (يوتيوب أو لينك mp4) — الفري تير مش بيشيل رفع فيديوهات.</p>
+      <div class="feed">
+        ${
+          list.length
+            ? list.map((post) => postCard(post, likes, post.user_id === state.session.user.id)).join('')
+            : `<p class="empty">مفيش ${label} لسه.</p>`
+        }
+      </div>
+    </div>`;
+}
+
+function liveView() {
+  const rows = [...state.messages].reverse();
+  return `
+    <div class="pad live">
+      <header class="topbar">
+        <span class="brand">لايف اللمة</span>
+        <span class="pill live-pill"><i></i> غرفة نصية</span>
+      </header>
+      <p class="hint">غرفة اللايف هنا نصية وبتتحدث لحظيًا. البث بالفيديو محتاج سيرفر بث، وده مش متاح في النسخة المجانية.</p>
+      <div class="room" id="room">
+        ${
+          rows.length
+            ? rows
+                .map(
+                  (message) => `
+            <div class="bubble ${message.user_id === state.session.user.id ? 'mine' : ''}">
+              <strong>${esc((state.people && state.people[message.user_id]) || 'حد')}</strong>
+              <span>${esc(message.text)}</span>
+            </div>`
+                )
+                .join('')
+            : '<p class="empty">مفيش كلام في الغرفة لسه. ابدأ انت.</p>'
+        }
+      </div>
+      <div class="gift-row">
+        ${GIFT_LIST.slice(0, 4)
+          .map((gift) => `<button class="gift" data-gift="${gift.id}">${gift.emoji}<span>${gift.coins}</span></button>`)
+          .join('')}
+      </div>
+      <form id="msg-form" class="composer row">
+        <input name="text" type="text" maxlength="400" placeholder="اكتب في اللايف…" required>
+        <button class="primary small" type="submit">ابعت</button>
+      </form>
+    </div>`;
+}
+
+function giftsView() {
+  return `
+    <div class="pad">
+      <header class="topbar"><span class="brand">الهدايا</span></header>
+      <div class="balance">
+        <span>رصيدك</span>
+        <strong>${money(state.profile.coins)} كوين</strong>
+      </div>
+      <h2 class="section">اختار هدية</h2>
+      <div class="gift-grid">
+        ${GIFT_LIST.map(
+          (gift) => `<button class="gift-card" data-gift="${gift.id}">
+            <span class="gift-emoji">${gift.emoji}</span>
+            <span class="gift-name">${gift.name}</span>
+            <span class="gift-price">${gift.coins} كوين</span>
+          </button>`
+        ).join('')}
+      </div>
+      <p class="hint">الهدية بتتخصم من رصيدك فعليًا وتتسجل في الداتابيس. شحن الكوينز بفلوس لسه مش متوصل (محتاج حساب دفع).</p>
+    </div>`;
+}
+
+function profileView() {
+  const name = state.profile.name || state.session.user.email.split('@')[0];
+  return `
+    <div class="pad">
+      <header class="topbar"><span class="brand">الملف</span></header>
+      <div class="profile-head">
+        <span class="avatar big">${esc(name.slice(0, 1))}</span>
+        <div><strong>${esc(name)}</strong><span dir="ltr">${esc(state.session.user.email)}</span></div>
+      </div>
+      <div class="stats">
+        <div><strong>${money(state.profile.coins)}</strong><span>كوين</span></div>
+        <div><strong>${state.feed.filter((post) => post.user_id === state.session.user.id).length}</strong><span>خاطرة</span></div>
+      </div>
+      <button class="ghost wide" id="signout">خروج</button>
+      <p class="hint">الحساب ده متسجل على Supabase Auth، والبيانات (الخواطر واللايكات والرسايل والرصيد) متخزنة في قاعدة بيانات المشروع.</p>
+    </div>`;
+}
+
+const TABS = [
+  { id: 'home', label: 'الرئيسية', icon: '⌂' },
+  { id: 'shorts', label: 'شورت', icon: '⚡' },
+  { id: 'video', label: 'فيديو', icon: '▷' },
+  { id: 'live', label: 'لايف', icon: '((•))' },
+  { id: 'gifts', label: 'الهدايا', icon: '✦' },
+  { id: 'profile', label: 'الملف', icon: '☺' },
+];
+
+function shell(content, likes) {
+  return `
+    <div class="phone">
+      <div class="screen" id="screen">${content}</div>
+      <nav class="tabbar">
+        ${TABS.map(
+          (tab) => `<button class="tab ${state.tab === tab.id ? 'is-active' : ''}" data-tab="${tab.id}">
+            <span class="tab-icon">${tab.icon}</span><span>${tab.label}</span>
+          </button>`
+        ).join('')}
+      </nav>
+      ${state.toast ? `<div class="toast">${esc(state.toast)}</div>` : ''}
+    </div>`;
+}
+
+function render() {
+  const root = document.getElementById('app');
+  if (!state.session) {
+    root.innerHTML = `<div class="phone"><div class="screen">${authView()}</div></div>`;
+    return;
+  }
+  if (!state.profile) {
+    root.innerHTML = '<div class="splash"><span class="splash-mark">((•))</span><span class="splash-name">لمّة</span></div>';
+    return;
+  }
+  const likes = state.likes || [];
+  let content = '';
+  if (state.tab === 'home') content = homeView(likes);
+  else if (state.tab === 'shorts') content = shortsView(likes, 'short');
+  else if (state.tab === 'video') content = shortsView(likes, 'video');
+  else if (state.tab === 'live') content = liveView();
+  else if (state.tab === 'gifts') content = giftsView();
+  else content = profileView();
+  root.innerHTML = shell(content, likes);
+  if (state.tab === 'live') {
+    const room = document.getElementById('room');
+    if (room) room.scrollTop = room.scrollHeight;
+  }
+}
+
+/* ------------------------------ data ------------------------------ */
+
+async function refreshFeed() {
+  const [feed, shorts, videos, likes, people] = await Promise.all([
+    db.posts('thought'),
+    db.posts('short'),
+    db.posts('video'),
+    db.likes(),
+    db.people(),
+  ]);
+  state.people = Object.fromEntries((people || []).map((person) => [person.id, person.name || 'حد في اللمة']));
+  state.feed = feed || [];
+  state.shorts = shorts || [];
+  state.videos = videos || [];
+  state.likes = likes || [];
+}
+
+async function refreshProfile() {
+  state.profile = await db.profile();
+}
+
+async function refreshMessages() {
+  state.messages = (await db.messages('general')) || [];
+}
+
+/* ------------------------------ actions ------------------------------ */
+
+async function boot() {
+  const session = loadSession();
+  if (!session) {
+    render();
+    return;
+  }
+  state.session = session;
+  try {
+    const user = await auth.user();
+    state.session.user = { id: user.id, email: user.email };
+    await refreshProfile();
+    await refreshFeed();
+    render();
+    setInterval(() => {
+      if (state.session && state.tab === 'home') refreshFeed().then(render).catch(() => {});
+    }, 15000);
+    setInterval(() => {
+      if (state.session && state.tab === 'live') refreshMessages().then(render).catch(() => {});
+    }, 2500);
+  } catch (error) {
+    saveSession(null);
+    state.profile = null;
+    render();
+  }
+}
+
+async function handleAuth(form) {
+  const data = new FormData(form);
+  const email = String(data.get('email') || '').trim();
+  const password = String(data.get('password') || '');
+  const name = String(data.get('name') || '').trim();
+  const errorBox = document.getElementById('auth-error');
+  const button = form.querySelector('button[type=submit]');
+  button.disabled = true;
+  button.textContent = 'لحظة…';
+  try {
+    const result =
+      state.authMode === 'up' ? await auth.signUp(email, password, name || email.split('@')[0]) : await auth.signIn(email, password);
+    const session = result.session || result;
+    if (!session || !session.access_token) throw new Error('الحساب اتعمل، بس محتاج تأكيد الإيميل. جرب تدخل تاني.');
+    session.user = { id: session.user.id, email: session.user.email };
+    saveSession(session);
+    await refreshProfile();
+    await refreshFeed();
+    state.tab = 'home';
+    render();
+    toast('أهلاً بيك في لمّة');
+  } catch (error) {
+    if (errorBox) errorBox.textContent = error.message;
+    button.disabled = false;
+    button.textContent = state.authMode === 'up' ? 'اعمل الحساب' : 'دخول';
+  }
+}
+
+async function handlePost(form) {
+  const text = String(new FormData(form).get('text') || '').trim();
+  if (!text) return;
+  await db.createPost(text, 'thought', null);
+  await refreshFeed();
+  render();
+  toast('الخاطرة اتنشرت');
+}
+
+async function handleClip(form, kind) {
+  const data = new FormData(form);
+  const text = String(data.get('text') || '').trim();
+  const link = String(data.get('link') || '').trim();
+  if (!text || !link) return;
+  await db.createPost(text, kind, link);
+  await refreshFeed();
+  render();
+  toast('اتنشر');
+}
+
+async function handleLike(postId) {
+  const likes = state.likes || [];
+  const liked = likes.some((like) => like.post_id === postId && like.user_id === state.session.user.id);
+  if (liked) await db.unlike(postId);
+  else await db.like(postId);
+  await refreshFeed();
+  render();
+}
+
+async function handleMessage(form) {
+  const text = String(new FormData(form).get('text') || '').trim();
+  if (!text) return;
+  await db.sendMessage('general', text);
+  await refreshMessages();
+  render();
+}
+
+async function handleGift(giftId) {
+  const gift = GIFT_LIST.find((item) => item.id === giftId);
+  if (!gift) return;
+  if (state.profile.coins < gift.coins) {
+    toast('الرصيد مش كفاية');
+    return;
+  }
+  try {
+    const left = await db.sendGift(gift.id, gift.coins, null);
+    state.profile.coins = typeof left === 'number' ? left : state.profile.coins - gift.coins;
+    render();
+    toast(`اتبعت ${gift.emoji} ${gift.name}`);
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+/* ------------------------------ events ------------------------------ */
+
+document.addEventListener('click', async (event) => {
+  const tabButton = event.target.closest('[data-tab]');
+  if (tabButton) {
+    state.tab = tabButton.dataset.tab;
+    render();
+    if (state.tab === 'live') refreshMessages().then(render).catch(() => {});
+    if (state.tab === 'home' || state.tab === 'shorts' || state.tab === 'video') refreshFeed().then(render).catch(() => {});
+    return;
+  }
+  const modeButton = event.target.closest('[data-auth-mode]');
+  if (modeButton) {
+    state.authMode = modeButton.dataset.authMode;
+    render();
+    return;
+  }
+  const likeButton = event.target.closest('[data-like]');
+  if (likeButton) {
+    await handleLike(Number(likeButton.dataset.like));
+    return;
+  }
+  const giftButton = event.target.closest('[data-gift]');
+  if (giftButton) {
+    await handleGift(giftButton.dataset.gift);
+    return;
+  }
+  if (event.target.closest('#signout')) {
+    saveSession(null);
+    state.profile = null;
+    state.tab = 'home';
+    render();
+    return;
+  }
+});
+
+document.addEventListener('submit', async (event) => {
+  const form = event.target;
+  if (form.id === 'auth-form') {
+    event.preventDefault();
+    await handleAuth(form);
+  } else if (form.id === 'post-form') {
+    event.preventDefault();
+    await handlePost(form);
+  } else if (form.id === 'clip-form') {
+    event.preventDefault();
+    await handleClip(form, form.dataset.kind);
+  } else if (form.id === 'msg-form') {
+    event.preventDefault();
+    await handleMessage(form);
+  }
+});
+
+boot();
+
+</script>
 </body>
 </html>
